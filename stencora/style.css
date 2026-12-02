@@ -1,4 +1,9 @@
 /* Stencora public pages (privacy, security, landing). Craft Pastel, light and dark. Shared by every page here. */
+/* The app's own fonts, served from here (no font CDN: visitors' IPs go nowhere), cut to Latin. OFL. */
+@font-face { font-family: "Nunito"; src: url(fonts/Nunito_400Regular.woff) format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url(fonts/Nunito_700Bold.woff) format("woff"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url(fonts/Nunito_800ExtraBold.woff) format("woff"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url(fonts/Caveat_700Bold.woff) format("woff"); font-weight: 700; font-display: swap; }
 :root {
   --bg: #fff5ec;
   --surface: #ffffff;
@@ -12,7 +17,9 @@
   --hero-muted: #5b4f7d;
   --paper: #ffffff;
   --trace: #3a2a26;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --hand: "Caveat", "Segoe Print", cursive;
+  --dot: rgba(58, 42, 38, .09);
 }
 /* Dark: the phone's setting, unless the reader picked a theme with the switch (html[data-theme], saved per site). */
 @media (prefers-color-scheme: dark) {
@@ -29,6 +36,7 @@
     --hero-muted: #b9afd9;
     --paper: #fffaf5;
     --trace: #3a2a26;
+    --dot: rgba(251, 239, 232, .07);
     color-scheme: dark;
   }
 }
@@ -45,13 +53,14 @@
   --hero-muted: #b9afd9;
   --paper: #fffaf5;
   --trace: #3a2a26;
+  --dot: rgba(251, 239, 232, .07);
   color-scheme: dark;
 }
 :root[data-theme="light"] { color-scheme: light; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 1.0625rem; line-height: 1.65; }
+body { margin: 0; background: var(--bg) radial-gradient(var(--dot) 1.2px, transparent 1.6px) 0 0 / 22px 22px; color: var(--ink); font-family: var(--font); font-size: 1.0625rem; line-height: 1.65; }
 a { color: var(--link); text-underline-offset: 3px; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 .wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }

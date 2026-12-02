@@ -1,17 +1,26 @@
-// Stencora app page: the hero entrance, the photo/page compare in the phone, and the one pinned moment (the styles).
-// Without GSAP, or with Reduce motion, everything is simply visible and still; the compare still drags.
+// Stencora app page motion. The theme is tracing: lines draw, a pencil travels, photos turn into pages.
+// 1 Hero: enters on load; scrolling away turns the phone's photo fully into the page.
+// 2 Styles: pinned; each style is traced over the last by a moving line, snapping style to style.
+// 3 Steps: a pencil follows the dotted line through the three steps.
+// 4 Made for: each card's photo turns into its page as it scrolls up.
+// 5 Features: each drawing draws itself when it comes into view.
+// 6 Promise: the shield fills, its tick and the crossed-out cloud draw; the ring turns while on screen.
+// 7 Plans: the two sheets settle onto the page.
+// Without GSAP, or with Reduce motion: everything visible and still; the compare drags and the style names switch.
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  // ---- The compare in the phone: drag (or use the arrow keys) to move the divider ----
-  var cmp = document.querySelector('[data-compare]');
+  // ---- Compare in the phone: drag, or the arrow keys ----
+  var cmp = $('[data-compare]'), touched = false;
   function setSplit(pct) {
     pct = Math.max(0, Math.min(100, pct));
     cmp.style.setProperty('--split', pct + '%');
     cmp.setAttribute('aria-valuenow', String(Math.round(pct)));
   }
   if (cmp) {
-    var dragging = false, touched = false;
+    var dragging = false;
     var at = function (e) { var r = cmp.getBoundingClientRect(); setSplit(((e.clientX - r.left) / r.width) * 100); };
     cmp.addEventListener('pointerdown', function (e) { dragging = touched = true; cmp.setPointerCapture(e.pointerId); at(e); });
     cmp.addEventListener('pointermove', function (e) { if (dragging) at(e); });
@@ -19,89 +28,159 @@
     cmp.addEventListener('pointercancel', function () { dragging = false; });
     cmp.addEventListener('keydown', function (e) {
       var now = parseFloat(cmp.getAttribute('aria-valuenow'));
-      if (e.key === 'ArrowLeft') { setSplit(now - 5); touched = true; e.preventDefault(); }
-      if (e.key === 'ArrowRight') { setSplit(now + 5); touched = true; e.preventDefault(); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { touched = true; setSplit(now + (e.key === 'ArrowLeft' ? -5 : 5)); e.preventDefault(); }
     });
-    cmp._touched = function () { return touched; };
   }
 
-  // ---- The styles list and stage: which style is showing ----
-  var list = Array.prototype.slice.call(document.querySelectorAll('[data-list] li'));
-  var imgs = Array.prototype.slice.call(document.querySelectorAll('[data-stage] img'));
-  var label = document.querySelector('[data-label]');
-  var shown = 0;
+  // ---- Styles: which one is showing ----
+  var items = $$('[data-list] li'), imgs = $$('[data-stage] img'), n = imgs.length;
+  var desc = $('[data-desc]'), counter = $('[data-counter]'), shown = -1;
+  var pad = function (v) { return (v < 10 ? '0' : '') + v; };
   function show(i) {
     if (i === shown) return;
     shown = i;
-    list.forEach(function (li, j) { li.classList.toggle('on', j === i); });
-    if (label) label.textContent = list[i].querySelector('b').textContent;
+    items.forEach(function (li, j) { li.classList.toggle('on', j === i); });
+    if (desc) desc.textContent = items[i].getAttribute('data-d');
+    if (counter) counter.textContent = pad(i + 1) + ' / ' + pad(n);
+  }
+  function showStill(i) {
+    imgs.forEach(function (im, j) { if (j) im.style.clipPath = j <= i ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)'; });
+    show(i);
   }
 
-  function start() {
-    if (reduce || !window.gsap) {
-      // Still: tapping a style name shows it.
-      list.forEach(function (li, i) {
-        li.style.cursor = 'pointer';
-        li.addEventListener('click', function () { imgs.forEach(function (im, j) { im.style.opacity = j === i ? 1 : 0; }); show(i); });
-      });
-      return;
-    }
-    var gsap = window.gsap;
-    gsap.registerPlugin(window.ScrollTrigger);
-
-    // Hero: enters once on load. The divider sweeps across, from photo to page.
-    var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('[data-enter]', { y: 28, opacity: 0, duration: .8, stagger: .09 })
-      .from('[data-phone] .phone', { y: 70, opacity: 0, rotate: 3, duration: 1 }, .15)
-      .from('.float-page.a', { x: 40, y: 30, opacity: 0, rotate: 0, duration: .9 }, .55)
-      .from('.float-page.b', { x: -40, y: -30, opacity: 0, rotate: 0, duration: .9 }, .65);
-    if (cmp) {
-      var s = { v: 100 };
-      setSplit(100);
-      tl.to(s, { v: 50, duration: 1.6, ease: 'power2.inOut', onUpdate: function () { if (!cmp._touched()) setSplit(s.v); } }, .7);
-    }
-
-    // The moment: the styles section holds still while the puppy changes style with the scroll.
-    var n = imgs.length;
-    var swap = gsap.timeline({ defaults: { ease: 'none' } });
-    for (var i = 1; i < n; i++) {
-      swap.to(imgs[i], { opacity: 1, duration: .35 }, i - .35);
-      swap.set(imgs[i - 1], { opacity: 0 }, i);
-    }
-    window.ScrollTrigger.create({
-      trigger: '.styles-sec',
-      start: function () { var bar = document.querySelector('.topbar'); return 'top ' + (bar ? bar.offsetHeight : 0) + 'px'; },
-      end: '+=' + (n - 1) * 55 + '%',
-      pin: true,
-      scrub: .4,
-      animation: swap,
-      onUpdate: function (self) { show(Math.min(n - 1, Math.round(self.progress * (n - 1)))); },
-    });
-    // Tapping a name jumps the scroll to that style.
-    list.forEach(function (li, i) {
-      li.style.cursor = 'pointer';
-      li.addEventListener('click', function () {
-        var st = window.ScrollTrigger.getAll()[0];
-        window.scrollTo({ top: st.start + (st.end - st.start) * (i / (n - 1)) + 2, behavior: 'smooth' });
-      });
-    });
-
-    // The promise: the shield's tick draws in once, and the dotted orbit turns slowly (decoration, stops off-screen).
-    var tick = document.querySelector('.vault .tick');
-    if (tick) {
-      var len = tick.getTotalLength();
-      gsap.set(tick, { strokeDasharray: len, strokeDashoffset: len });
-      window.ScrollTrigger.create({ trigger: '.promise', start: 'top 60%', once: true, onEnter: function () { gsap.to(tick, { strokeDashoffset: 0, duration: .9, ease: 'power2.out' }); } });
-    }
-    var orbit = document.querySelector('.vault .orbit');
-    if (orbit) {
-      var spin = gsap.to(orbit, { rotate: 360, transformOrigin: '50% 50%', duration: 40, ease: 'none', repeat: -1, paused: true });
-      window.ScrollTrigger.create({ trigger: '.promise', onToggle: function (self) { self.isActive ? spin.play() : spin.pause(); } });
-    }
+  if (reduce || !window.gsap || !window.ScrollTrigger) {
+    items.forEach(function (li, i) { li.addEventListener('click', function () { showStill(i); }); });
+    return;
   }
 
-  // Deferred scripts run in order, so GSAP is already here: start now (no flash of the hero), and measure the pin again
-  // once the images are in.
-  start();
-  window.addEventListener('load', function () { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); });
+  var gsap = window.gsap, ST = window.ScrollTrigger;
+  gsap.registerPlugin(ST);
+  if (window.MotionPathPlugin) gsap.registerPlugin(window.MotionPathPlugin);
+  var barH = function () { var b = $('.topbar'); return b ? b.offsetHeight : 0; };
+  var drawable = function (el) { var len = el.getTotalLength ? el.getTotalLength() : 0; gsap.set(el, { strokeDasharray: len + ' ' + len, strokeDashoffset: len }); return len; };
+
+  // ---- 1 Hero: enter once ----
+  var under = $('.hero-sec h1 .mark path');
+  if (under) drawable(under);
+  var notes = $$('.note path');
+  notes.forEach(drawable);
+  var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  tl.from('[data-enter]', { y: 30, opacity: 0, duration: .8, stagger: .08 })
+    .to(under, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut' }, .55)
+    .from('.phone', { y: 80, opacity: 0, rotate: 4, duration: 1.05 }, .15)
+    .from('.backsheet.a', { x: 120, rotate: 0, opacity: 0, duration: 1 }, .55)
+    .from('.backsheet.b', { x: -120, rotate: 0, opacity: 0, duration: 1 }, .65)
+    .from('.note', { opacity: 0, y: 8, duration: .5, stagger: .15 }, 1.3)
+    .to(notes, { strokeDashoffset: 0, duration: .6, stagger: .15, ease: 'power2.out' }, 1.4);
+  if (cmp) {
+    var sweep = { v: 100 };
+    setSplit(100);
+    tl.to(sweep, { v: 50, duration: 1.5, ease: 'power2.inOut', onUpdate: function () { if (!touched) setSplit(sweep.v); } }, .8);
+  }
+
+  // Leaving the hero: the photo becomes the whole page, the phone eases back, the notes go.
+  var heroOut = { v: 50 };
+  gsap.timeline({ scrollTrigger: { trigger: '.hero-sec', start: 'top top', end: 'bottom top', scrub: .6 } })
+    .to(heroOut, { v: 0, ease: 'none', onUpdate: function () { if (!touched && !tl.isActive()) setSplit(heroOut.v); } }, 0)
+    .to('.phone', { y: -50, scale: .94, ease: 'none' }, 0)
+    .to('.backsheet.a', { x: -40, y: -30, rotate: -16, ease: 'none' }, 0)
+    .to('.backsheet.b', { x: 40, y: 30, rotate: 14, ease: 'none' }, 0)
+    .to('.note', { opacity: 0, ease: 'none', duration: .3 }, 0);
+
+  // ---- 2 Styles: pinned, traced style by style ----
+  var pencil = $('[data-pencil]');
+  var styles = gsap.timeline({ defaults: { ease: 'none' } });
+  for (var i = 1; i < n; i++) {
+    // The line shows only while it moves (none at rest, so nothing sits on the picture's edge).
+    styles.fromTo(imgs[i], { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1 }, i - 1)
+      .fromTo(pencil, { left: '0%' }, { left: '100%', duration: 1, immediateRender: false }, i - 1)
+      .fromTo(pencil, { opacity: 0 }, { opacity: 1, duration: .08, immediateRender: false }, i - 1)
+      .to(pencil, { opacity: 0, duration: .08 }, i - .08);
+  }
+  var stylesST = ST.create({
+    trigger: '.styles-sec',
+    start: function () { return 'top ' + barH() + 'px'; },
+    end: '+=' + (n - 1) * 70 + '%',
+    pin: true,
+    scrub: .5,
+    anticipatePin: 1,
+    animation: styles,
+    // Settle on the nearest style. No inertia: a fast flick used to be projected forward and fly to the last style.
+    snap: { snapTo: function (v) { return Math.round(v * (n - 1)) / (n - 1); }, inertia: false, duration: { min: .2, max: .45 }, delay: .1, ease: 'power1.inOut' },
+    onUpdate: function (self) { show(Math.min(n - 1, Math.round(self.progress * (n - 1)))); },
+  });
+  show(0);
+  items.forEach(function (li, j) {
+    li.addEventListener('click', function () {
+      window.scrollTo({ top: stylesST.start + (stylesST.end - stylesST.start) * (j / (n - 1)) + 1, behavior: 'smooth' });
+    });
+  });
+
+  // ---- 3 Steps: the pencil follows the line ----
+  var howPath = $('[data-howpath]'), howPencil = $('[data-howpencil]'), steps = $$('.step');
+  if (howPath && howPencil && window.MotionPathPlugin && getComputedStyle(howPencil).display !== 'none') {
+    drawable(howPath);
+    gsap.timeline({ scrollTrigger: { trigger: '[data-how]', start: 'top 72%', end: 'bottom 60%', scrub: .6,
+      onUpdate: function (self) { steps.forEach(function (s, k) { s.classList.toggle('lit', self.progress >= k / (steps.length - 1) - .02); }); } } })
+      .to(howPath, { strokeDashoffset: 0, ease: 'none' }, 0)
+      .to(howPencil, { motionPath: { path: howPath, align: howPath, alignOrigin: [0.5, 0.5] }, ease: 'none' }, 0);
+  } else {
+    steps.forEach(function (s) { s.classList.add('lit'); });
+  }
+
+  // ---- 4 Made for: photo → page ----
+  $$('[data-person]').forEach(function (card) {
+    var pg = $('.pg', card), wipe = $('.wipe', card);
+    gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 92%', end: 'top 55%', scrub: .6 } })
+      .fromTo(card, { y: 50 }, { y: 0, ease: 'power1.out', duration: .5 }, 0)
+      .fromTo(pg, { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', ease: 'none', duration: 1 }, .1)
+      .fromTo(wipe, { left: '100%', opacity: 1 }, { left: '0%', ease: 'none', duration: 1 }, .1)
+      .to(wipe, { opacity: 0, duration: .06 }, 1.02);
+  });
+
+  // ---- 5 Features: drawings draw themselves ----
+  $$('[data-draw]').forEach(function (card) {
+    var lines = $$('path, circle, rect', card).filter(function (el) { var s = el.getAttribute('stroke'); return s && s !== 'none'; });
+    var fills = $$('path, circle, rect, text', card).filter(function (el) { var f = el.getAttribute('fill'); return f && f !== 'none' && lines.indexOf(el) < 0; });
+    var dashed = lines.filter(function (el) { return el.getAttribute('stroke-dasharray'); });
+    var solid = lines.filter(function (el) { return dashed.indexOf(el) < 0; });
+    solid.forEach(drawable);
+    gsap.set(fills, { opacity: 0, transformOrigin: '50% 50%', scale: .9 });
+    gsap.set(dashed, { opacity: 0 });
+    ST.create({ trigger: card, start: 'top 82%', once: true, onEnter: function () {
+      gsap.timeline()
+        .to(fills, { opacity: function (k, el) { return el.getAttribute('opacity') || 1; }, scale: 1, duration: .5, stagger: .04, ease: 'back.out(1.6)' }, 0)
+        .to(solid, { strokeDashoffset: 0, duration: 1, stagger: .08, ease: 'power2.inOut' }, .15)
+        .to(dashed, { opacity: 1, duration: .5, stagger: .08 }, .5);
+    } });
+  });
+
+  // ---- 6 Promise ----
+  var tick = $('.vault .tick'), cross = $('.vault .cross');
+  if (tick) drawable(tick);
+  if (cross) drawable(cross);
+  gsap.set('.vault .shield', { transformOrigin: '50% 50%', scale: 0 });
+  gsap.set('[data-pledges] li', { x: -30, opacity: 0 });
+  ST.create({ trigger: '.promise', start: 'top 65%', once: true, onEnter: function () {
+    gsap.timeline()
+      .to('[data-pledges] li', { x: 0, opacity: 1, duration: .6, stagger: .12, ease: 'power3.out' }, 0)
+      .to('.vault .shield', { scale: 1, duration: .7, ease: 'back.out(1.8)' }, .1)
+      .to(tick, { strokeDashoffset: 0, duration: .6, ease: 'power2.out' }, .6)
+      .to(cross, { strokeDashoffset: 0, duration: .5, ease: 'power2.out' }, .9);
+  } });
+  var orbit = $('.vault .orbit');
+  if (orbit) {
+    var spin = gsap.to(orbit, { rotate: 360, svgOrigin: '210 210', duration: 40, ease: 'none', repeat: -1, paused: true });
+    ST.create({ trigger: '.promise', onToggle: function (self) { if (self.isActive) spin.play(); else spin.pause(); } });
+  }
+
+  // ---- 7 Plans: settle onto the page ----
+  $$('[data-plan]').forEach(function (sheet, k) {
+    var r = k ? 1.2 : -1.2;
+    gsap.fromTo(sheet, { y: 80, rotate: r * 5 }, { y: 0, rotate: r, ease: 'power2.out', scrollTrigger: { trigger: sheet, start: 'top 95%', end: 'top 55%', scrub: .6 } });
+  });
+
+  // Fonts and images change sizes: measure again once they're in.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
+  window.addEventListener('load', function () { ST.refresh(); });
 })();
