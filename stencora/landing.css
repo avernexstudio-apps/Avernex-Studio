@@ -1,25 +1,10 @@
 /* Stencora app page (index.html only), on top of style.css. The idea: tracing paper. A dotted paper ground, sheets
    laid at small angles and taped down, handwritten notes, and motion that traces: lines draw, photos turn into pages. */
-:root { --bar: 68px; --tape: rgba(232, 214, 170, .78); }
 .lp section { position: relative; padding: clamp(72px, 11vh, 128px) 0; }
 .lp .wrap { width: min(1180px, 100% - 40px); }
 .lp h2 { font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.04; letter-spacing: -.025em; margin: 0 0 14px; font-weight: 800; }
 .lp .kicker { font-family: var(--hand); font-size: 1.6rem; line-height: 1; color: var(--link); display: inline-block; margin-bottom: 10px; transform: rotate(-2deg); }
 .lp .sub { color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.18rem); max-width: 54ch; margin: 0; }
-
-/* Taped sheet: a white page with a strip of tape at the top. */
-.sheet { position: relative; background: var(--paper); border-radius: 6px; box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 18px 40px -22px rgba(40, 20, 14, .45); }
-.sheet::before { content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; margin-left: -42px; background: var(--tape); transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); z-index: 1; }
-
-/* ---------- Top bar ---------- */
-.topbar { position: sticky; top: 0; z-index: 30; height: var(--bar); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent); }
-.topbar .wrap { display: flex; align-items: center; gap: 12px; height: 100%; }
-.topbar img { width: 38px; height: 38px; border-radius: 11px; }
-.topbar .brand { font-size: 1.2rem; }
-.topbar nav { margin-left: auto; display: flex; gap: 2px; align-items: center; }
-.topbar nav a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: .95rem; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; background: linear-gradient(var(--accent), var(--accent)) no-repeat 12px calc(100% - 9px) / 0 2px; transition: color .2s, background-size .3s ease; }
-.topbar nav a:hover { color: var(--ink); background-size: calc(100% - 24px) 2px; }
-.topbar .theme-toggle { margin-left: 6px; }
 
 /* ---------- Buttons ---------- */
 .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }

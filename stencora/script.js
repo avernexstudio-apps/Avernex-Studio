@@ -41,3 +41,28 @@
     sections.forEach(function (s) { io.observe(s); });
   }
 })();
+
+// 3. Policy pages: the pencil under the bar follows your reading, and each section heading gets its stroke as you reach it.
+(function () {
+  if (!document.body.classList.contains('doc-page')) return;
+  var bar = document.querySelector('.read-pencil');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (bar && !still) {
+    var ticking = false;
+    var update = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+      bar.style.setProperty('--read', pct + '%');
+      bar.classList.toggle('on', pct > .5);
+      ticking = false;
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+  var heads = Array.prototype.slice.call(document.querySelectorAll('article h2'));
+  if (still || !('IntersectionObserver' in window)) { heads.forEach(function (h) { h.classList.add('seen'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -25% 0px' });
+  heads.forEach(function (h) { io.observe(h); });
+})();
