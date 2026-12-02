@@ -1,4 +1,23 @@
-// Contents list: open on wide screens, folded on phones (closes after a tap), and the section being read highlighted.
+// Shared by every Stencora page.
+// 1. The light / dark switch: the phone's setting until the reader picks one; the pick is saved for this site.
+//    (Each page's <head> applies a saved pick before it paints, so there is no flash.)
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia('(prefers-color-scheme: dark)');
+  function current() { return root.dataset.theme || (dark.matches ? 'dark' : 'light'); }
+  function label(btn) { btn.setAttribute('aria-label', current() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); }
+  Array.prototype.forEach.call(document.querySelectorAll('.theme-toggle'), function (btn) {
+    label(btn);
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('stencora-theme', next); } catch (e) {}
+      label(btn);
+    });
+  });
+})();
+
+// 2. Contents list: open on wide screens, folded on phones (closes after a tap), and the section being read highlighted.
 (function () {
   var toc = document.getElementById('toc');
   if (!toc) return;

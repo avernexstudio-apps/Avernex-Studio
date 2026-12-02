@@ -3,72 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stencora – Any photo, ready to trace</title>
-<meta name="description" content="Stencora turns your photos into colouring pages, stencils and line art, entirely on your phone, with print-ready PDFs.">
+<title>Stencora – Turn any photo into a colouring page</title>
+<meta name="description" content="Stencora is an Android app that turns photos into colouring pages, stencils and line art on your phone, offline, with print-ready PDFs. For parents, teachers, tattoo artists and crafters.">
 <meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("stencora-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:title" content="Stencora – Turn any photo into a colouring page">
+<meta property="og:description" content="Colouring pages, stencils and line art, made on your phone. Your photos never leave it.">
+<meta property="og:image" content="img/pet-colouring.webp">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="landing.css">
 </head>
-<body>
+<body class="lp">
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
 
-<header class="site-head wrap" id="top">
-  <div class="brandbar">
+<header class="topbar">
+  <div class="wrap">
     <img src="icon.png" alt="Stencora app icon">
     <a class="brand" href="./">Stencora<span>.</span></a>
-    <a class="studio" href="../">Avernex Studio</a>
-  </div>
-  <div class="hero">
-    <div>
-      <h1>Any photo,<br>ready to trace</h1>
-      <p class="tagline">Colouring pages, stencils and line art, made on your phone.
-        <svg viewBox="0 0 320 14" aria-hidden="true"><path class="trace-line" d="M2 8C60 2 110 13 170 7S270 3 318 8"/></svg>
-      </p>
-    </div>
-    <svg class="hero-art" viewBox="0 0 220 220" aria-hidden="true">
-      <g transform="rotate(-9 90 110)">
-        <rect x="26" y="44" width="112" height="140" rx="14" fill="var(--accent)" opacity=".35"/>
-        <circle cx="60" cy="82" r="13" fill="var(--paper)" opacity=".6"/>
-        <path d="M26 170l38-40 26 24 20-16 28 32z" fill="var(--paper)" opacity=".5"/>
-      </g>
-      <g transform="rotate(6 132 118)">
-        <rect x="74" y="36" width="122" height="160" rx="14" fill="var(--paper)"/>
-        <rect x="74" y="36" width="122" height="160" rx="14" fill="none" stroke="var(--trace)" stroke-opacity=".12" stroke-width="2"/>
-        <circle class="draw" cx="108" cy="78" r="13" stroke="var(--trace)" stroke-width="3" fill="none"/>
-        <path class="draw" d="M108 56v-6M108 106v-6M86 78h-6M136 78h-6M92 62l-4-4M124 94l4 4M124 62l4-4M92 94l-4 4" stroke="var(--trace)" stroke-width="3" stroke-linecap="round"/>
-        <circle class="draw" cx="158" cy="122" r="10" stroke="var(--trace)" stroke-width="3" fill="none"/>
-        <circle cx="146" cy="134" r="10" stroke="var(--trace)" stroke-width="3" fill="none" stroke-dasharray="0.1 6" stroke-linecap="round"/>
-        <circle cx="170" cy="134" r="10" stroke="var(--trace)" stroke-width="3" fill="none" stroke-dasharray="0.1 6" stroke-linecap="round"/>
-        <circle cx="158" cy="134" r="4.5" fill="var(--accent)"/>
-        <path d="M158 146v32" stroke="var(--trace)" stroke-width="3" stroke-dasharray="0.1 6" stroke-linecap="round"/>
-        <path d="M90 182h84" stroke="var(--trace)" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-      </g>
-      <path class="twinkle" d="M190 24q2 8 10 10-8 2-10 10-2-8-10-10 8-2 10-10z" fill="var(--accent)"/>
-      <path class="twinkle" d="M40 196q1.5 6 7 7.5-5.5 1.5-7 7.5-1.5-6-7-7.5 5.5-1.5 7-7.5z" fill="var(--accent)" style="animation-delay:1.2s"/>
-    </svg>
+    <nav aria-label="Main">
+      <a href="#styles" class="hide-sm">Styles</a>
+      <a href="#features" class="hide-sm">Features</a>
+      <a href="privacy/">Privacy</a>
+      <a href="security/" class="hide-sm">Security</a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="cards">
-    <a class="card" href="privacy/">
-      <h2>Privacy Policy</h2>
-      <p>What Stencora handles and why. In short: your photos never leave your phone.</p>
-      <span class="go">Read the policy →</span>
-    </a>
-    <a class="card" href="security/">
-      <h2>Security</h2>
-      <p>How your pages stay safe, what goes online (very little), and how to report a problem.</p>
-      <span class="go">Read about security →</span>
-    </a>
-  </div>
+<main id="main">
+
+  <!-- 1 · Hero: what it is, for whom, and the editor itself -->
+  <section class="hero-sec" aria-labelledby="h-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="kicker" data-enter>Android app by Avernex Studio</span>
+        <h1 id="h-hero" data-enter>Turn any photo into a <span class="mark">colouring page</span>.</h1>
+        <p class="sub" data-enter>Colouring pages, stencils and line art for parents, teachers, tattoo artists and crafters. Made on your phone in seconds, ready to print, and your photos are never uploaded.</p>
+        <ul class="facts" data-enter>
+          <li>10 styles</li>
+          <li>Works offline</li>
+          <li>A4 and Letter PDFs</li>
+          <li>Free to start</li>
+        </ul>
+        <div class="btns" data-enter>
+          <a class="btn btn-primary" href="#styles">See the styles
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="btn btn-ghost" href="privacy/">Read the privacy promise</a>
+        </div>
+      </div>
+
+      <div class="phone-wrap" data-phone>
+        <div class="float-page a"><img src="img/portrait-sketch.webp" alt="A portrait turned into a pencil sketch" loading="lazy" width="720" height="960"></div>
+        <div class="float-page b"><img src="img/pet-stencil.webp" alt="A puppy turned into a black stencil" loading="lazy" width="720" height="960"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="app-bar">
+              <span class="back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3a2a26" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
+              Pet <span class="icons"><i></i><i></i></span>
+            </div>
+            <div class="compare" data-compare role="slider" aria-label="Compare the photo with the colouring page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+              <img src="img/pet-photo.webp" alt="The original photo of a golden retriever puppy" width="720" height="960">
+              <img class="page-layer" src="img/pet-colouring.webp" alt="The same puppy as a colouring page" width="720" height="960">
+              <span class="tag l">Photo</span><span class="tag r">Page</span>
+              <span class="divider"><span class="knob"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span></span>
+            </div>
+            <div class="chips" aria-hidden="true">
+              <span class="chip on"><i></i>Colouring</span><span class="chip"><i></i>Stencil</span><span class="chip"><i></i>Sketch</span>
+            </div>
+            <div class="slider-row" aria-hidden="true">Detail · 55%<div class="track"><span class="fill"></span><span class="thumb"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · The moment: one photo through the styles, pinned while you scroll -->
+  <section class="styles-sec" id="styles" aria-labelledby="h-styles">
+    <div class="wrap styles-grid">
+      <div>
+        <span class="kicker">One photo, ten styles</span>
+        <h2 id="h-styles">Pick the look that suits the page.</h2>
+        <p class="sub">The same puppy, through eight of Stencora's styles. Every picture here was made by the app's own engine.</p>
+        <ol class="style-list" data-list>
+          <li class="on"><b>Colouring page</b><span>Clean outlines with big areas left open to colour.</span></li>
+          <li><b>Stencil</b><span>Bold lines and solid darks for tattoos, wood burning and painting.</span></li>
+          <li><b>Sketch</b><span>A soft pencil drawing with gentle shading.</span></li>
+          <li><b>Comic ink</b><span>Inked lines with flat grey shadows.</span></li>
+          <li><b>Two-tone</b><span>Black and one grey, like a screen print.</span></li>
+          <li><b>Halftone</b><span>Newspaper dots, bigger where it's darker.</span></li>
+          <li><b>Three-tone</b><span>Three greys for layered stencils and painting.</span></li>
+          <li><b>Blueprint</b><span>White lines on blueprint blue.</span></li>
+        </ol>
+      </div>
+      <div class="stage" data-stage>
+        <img src="img/pet-colouring.webp" alt="Colouring page style" width="720" height="960">
+        <img src="img/pet-stencil.webp" alt="Stencil style" width="720" height="960" loading="lazy">
+        <img src="img/pet-sketch.webp" alt="Sketch style" width="720" height="960" loading="lazy">
+        <img src="img/pet-comic.webp" alt="Comic ink style" width="720" height="960" loading="lazy">
+        <img src="img/pet-twotone.webp" alt="Two-tone style" width="720" height="960" loading="lazy">
+        <img src="img/pet-halftone.webp" alt="Halftone style" width="720" height="960" loading="lazy">
+        <img src="img/pet-threetone.webp" alt="Three-tone style" width="720" height="960" loading="lazy">
+        <img src="img/pet-blueprint.webp" alt="Blueprint style" width="720" height="960" loading="lazy">
+        <span class="label" data-label aria-hidden="true">Colouring page</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · How it works -->
+  <section id="how" aria-labelledby="h-how">
+    <div class="wrap">
+      <span class="kicker">How it works</span>
+      <h2 id="h-how">From photo to printed page in three steps.</h2>
+      <p class="sub">No account, no upload queue, no credits that run out. It all happens on your phone.</p>
+      <div class="steps">
+        <div class="step"><span class="n">01</span>
+          <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="24" height="19" rx="4"/><circle cx="11" cy="13" r="2.5"/><path d="M4 23l7-7 5 5 4-3 8 7"/></svg></div>
+          <h3>Pick a photo</h3><p>From your gallery, the camera, or shared from any app. Remove the background in one tap if it's busy.</p></div>
+        <div class="step"><span class="n">02</span>
+          <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h22M5 16h22M5 23h22"/><circle cx="12" cy="9" r="3" fill="var(--hero)"/><circle cx="21" cy="16" r="3" fill="var(--hero)"/><circle cx="9" cy="23" r="3" fill="var(--hero)"/></svg></div>
+          <h3>Choose a style</h3><p>Tap a style, then slide for more or less detail. The page redraws live as you slide.</p></div>
+        <div class="step"><span class="n">03</span>
+          <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5h14v6"/><rect x="4" y="11" width="24" height="11" rx="3"/><path d="M9 18h14v9H9z"/></svg></div>
+          <h3>Print, trace or share</h3><p>Print on A4 or Letter, save a full-size picture, or trace it straight from your screen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Who it's for -->
+  <section id="who" aria-labelledby="h-who">
+    <div class="wrap">
+      <span class="kicker">Made for</span>
+      <h2 id="h-who">People who make pages for others.</h2>
+      <p class="sub">Each picture below was made from a single photo in Stencora.</p>
+      <div class="people">
+        <div class="person"><div class="pic"><img src="img/pet-colouring.webp" alt="A puppy as a colouring page" loading="lazy" width="720" height="960"></div>
+          <div class="txt"><h3>Parents</h3><p>The family dog, a holiday photo or a favourite toy, as a page to colour tonight.</p></div></div>
+        <div class="person"><div class="pic"><img src="img/scene-colouring.webp" alt="A stone cottage as a colouring page" loading="lazy" width="720" height="540"></div>
+          <div class="txt"><h3>Teachers</h3><p>Class sets from your own photos, colour by numbers with answer pages, and name tracing sheets.</p></div></div>
+        <div class="person"><div class="pic"><img src="img/portrait-stencil.webp" alt="A portrait as a bold stencil" loading="lazy" width="720" height="960"></div>
+          <div class="txt"><h3>Tattoo artists</h3><p>Bold stencils from a client's photo, mirrored for transfer paper, at the exact size.</p></div></div>
+        <div class="person"><div class="pic"><img src="img/scene-threetone.webp" alt="A cottage in three tones" loading="lazy" width="720" height="540"></div>
+          <div class="txt"><h3>Crafters</h3><p>Stencils for painting and wood burning, stickers with a cut line, and SVG for Cricut.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Everything else it does -->
+  <section id="features" aria-labelledby="h-features">
+    <div class="wrap">
+      <span class="kicker">More than a page</span>
+      <h2 id="h-features">Print it, trace it, make a book.</h2>
+      <div class="feats">
+        <div class="feat">
+          <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect x="40" y="18" width="80" height="34" fill="#fff" stroke="var(--ink)" stroke-opacity=".2"/><path d="M58 40c6-12 14-12 20 0s14 12 20 0" fill="none" stroke="#3a2a26" stroke-width="2.5" stroke-linecap="round"/><rect x="24" y="46" width="112" height="40" rx="10" fill="var(--accent)"/><rect x="34" y="56" width="92" height="6" rx="3" fill="#3a2a26" opacity=".25"/><circle cx="122" cy="74" r="4" fill="#fff"/><rect x="40" y="86" width="80" height="20" fill="#fff" stroke="var(--ink)" stroke-opacity=".2"/></svg></div>
+          <h3>Print and PDF</h3><p>A4 or Letter with margins, an exact print size, poster tiles, mirror for transfers.</p></div>
+        <div class="feat">
+          <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect x="104" y="40" width="22" height="66" rx="4" fill="#cfe7f4" stroke="#9fc6dc" stroke-width="2"/><rect x="34" y="30" width="96" height="10" rx="3" fill="#3a2a26"/><circle cx="62" cy="42" r="3" fill="var(--accent)"/><path d="M62 45L42 104M62 45L88 104" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4"/><rect x="34" y="102" width="68" height="8" fill="#fff" stroke="var(--ink)" stroke-opacity=".2"/></svg></div>
+          <h3>Trace</h3><p>On the screen as a lightbox, or with the camera: your page over the paper as you draw.</p></div>
+        <div class="feat">
+          <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><g transform="rotate(10 104 62)"><rect x="80" y="22" width="52" height="72" rx="6" fill="#fff" stroke="var(--ink)" stroke-opacity=".2"/></g><g transform="rotate(3 92 62)"><rect x="70" y="24" width="52" height="72" rx="6" fill="#fff" stroke="var(--ink)" stroke-opacity=".2"/></g><g transform="rotate(-7 66 62)"><rect x="38" y="24" width="56" height="76" rx="7" fill="var(--accent)"/><rect x="38" y="24" width="9" height="76" rx="3" fill="#3a2a26" opacity=".2"/><path d="M70 44l3.4 7 7.6 1.1-5.5 5.4 1.3 7.5-6.8-3.6-6.8 3.6 1.3-7.5-5.5-5.4 7.6-1.1z" fill="#fff"/><rect x="54" y="76" width="32" height="5" rx="2.5" fill="#fff" opacity=".85"/></g></svg></div>
+          <h3>Colouring books</h3><p>Your pages behind a cover, with 25 themes and a live preview you can page through.</p></div>
+        <div class="feat">
+          <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><path d="M50 30c18-14 50-14 64 4 14 18 10 46-8 56-20 12-52 8-62-10-10-17-10-38 6-50z" fill="#fff"/><path d="M50 30c18-14 50-14 64 4 14 18 10 46-8 56-20 12-52 8-62-10-10-17-10-38 6-50z" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="5 4"/><circle cx="80" cy="54" r="16" fill="var(--accent)"/><path d="M68 84q12-14 24 0" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" fill="none"/></svg></div>
+          <h3>Stickers</h3><p>Your subject with a white border and a cut line, as a PNG or an SVG for Cricut Print Then Cut.</p></div>
+        <div class="feat">
+          <div class="art"><svg viewBox="0 0 160 120" font-family="system-ui,sans-serif" font-size="9" font-weight="700" aria-hidden="true"><path d="M50 84L62 34L92 26L114 52" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M114 52L106 92L72 98L50 84" stroke="var(--ink)" stroke-opacity=".3" stroke-width="2" stroke-dasharray="2 4" fill="none"/><g fill="var(--ink)"><circle cx="62" cy="34" r="3.5"/><circle cx="92" cy="26" r="3.5"/><circle cx="114" cy="52" r="3.5"/><circle cx="106" cy="92" r="3.5"/><circle cx="72" cy="98" r="3.5"/><circle cx="50" cy="84" r="3.5"/></g><circle cx="62" cy="34" r="7.5" fill="none" stroke="var(--ink)" stroke-width="1.5"/><g fill="var(--ink)"><text x="52" y="28">1</text><text x="90" y="18">2</text><text x="120" y="50">3</text><text x="112" y="100">4</text><text x="68" y="110">5</text><text x="38" y="88">6</text></g></svg></div>
+          <h3>Dot to dot</h3><p>The outline of your photo as numbered dots, easy to hard, with a faint hint inside if you like.</p></div>
+        <div class="feat">
+          <div class="art"><svg viewBox="0 0 160 120" font-family="system-ui,sans-serif" font-weight="800" aria-hidden="true"><path d="M40 30c20-8 30 6 44 0s30-6 36 4v54c-10 10-30 4-40 6s-30 8-40-2z" fill="#fff" stroke="var(--ink)" stroke-opacity=".25"/><path d="M40 30l40 12M84 30l-4 12M80 42l2 26M120 34l-38 8M82 68l38 4M82 68l-42 22M82 68l2 26" stroke="#3a2a26" stroke-width="1.6" fill="none"/><path d="M52 40c8 10 18 8 22 2" fill="#f6c343" opacity=".8"/><g font-size="10" fill="#7a635b"><text x="56" y="62">1</text><text x="96" y="56">2</text><text x="100" y="86">3</text><text x="60" y="84">2</text></g></svg></div>
+          <h3>Colour by numbers</h3><p>Areas with numbers and a colour key below, plus coloured-in answer pages.</p></div>
+        <div class="feat wide">
+          <div class="art"><svg viewBox="0 0 320 120" font-family="system-ui,sans-serif" font-weight="800" aria-hidden="true"><rect x="20" y="16" width="280" height="88" rx="10" fill="#fff" stroke="var(--ink)" stroke-opacity=".2"/><path d="M36 44h248M36 84h248" stroke="#3a2a26" stroke-opacity=".35"/><path d="M36 64h248" stroke="var(--accent)" stroke-dasharray="6 5"/><text x="44" y="82" font-size="40" fill="#3a2a26">Mia</text><text x="140" y="82" font-size="40" fill="none" stroke="#3a2a26" stroke-width="1.6" stroke-dasharray="0.1 4.5" stroke-linecap="round">Mia</text><text x="232" y="82" font-size="40" fill="#3a2a26" opacity=".18">Mia</text></svg></div>
+          <h3>Tracing sheets</h3><p>Names and words on handwriting lines in dotted, pale or fading letters, in 14 fonts, with pictures and borders.</p></div>
+        <div class="feat">
+          <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><g transform="rotate(-12 50 64)"><rect x="26" y="36" width="44" height="56" rx="6" fill="var(--accent)" opacity=".4"/></g><g transform="rotate(-4 54 62)"><rect x="32" y="32" width="44" height="56" rx="6" fill="var(--accent)" opacity=".7"/></g><rect x="38" y="30" width="44" height="56" rx="6" fill="var(--accent)"/><circle cx="50" cy="44" r="5" fill="#fff" opacity=".8"/><path d="M38 80l14-14 10 10 8-6 12 12" fill="#fff" opacity=".7"/><path d="M92 60h18m-6-6 6 6-6 6" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="34" width="28" height="44" rx="4" fill="#fff" stroke="var(--ink)" stroke-opacity=".25"/><rect x="122" y="40" width="28" height="44" rx="4" fill="#fff" stroke="var(--ink)" stroke-opacity=".25"/></svg></div>
+          <h3>Batch</h3><p>Up to 20 photos into pages at once, then one PDF or all to your gallery.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · The privacy promise -->
+  <section class="promise" id="privacy" aria-labelledby="h-promise">
+    <div class="wrap promise-grid">
+      <div>
+        <span class="kicker">The promise</span>
+        <h2 id="h-promise">Your photos never leave your phone.</h2>
+        <p class="sub">Many photo-to-page apps upload your pictures to a server. Stencora does the work on your phone instead, so your family photos stay yours.</p>
+        <ul class="pledges">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg><div><b>Made on your phone</b><span>Every style, the background remover and every PDF run on your device.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><div><b>No account, no servers</b><span>There's nothing to sign up for, and nowhere for your photos to go.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20M8.5 8.5A5 5 0 0 0 7 19h9M17 18a4 4 0 0 0 2-7.5A6 6 0 0 0 9.6 6"/></svg><div><b>Works offline</b><span>On a plane, in a classroom with bad wifi, anywhere.</span></div></li>
+        </ul>
+        <div class="btns"><a class="btn btn-ghost" href="privacy/">Read the privacy policy</a><a class="btn btn-ghost" href="security/">How it stays secure</a></div>
+      </div>
+      <div class="vault" aria-hidden="true">
+        <svg viewBox="0 0 420 420">
+          <circle cx="210" cy="210" r="180" fill="#2f2542"/>
+          <circle cx="210" cy="210" r="140" fill="none" stroke="#f7a289" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 10" class="orbit"/>
+          <rect x="148" y="86" width="124" height="248" rx="26" fill="#120e18" stroke="#4a3d63" stroke-width="3"/>
+          <rect x="158" y="102" width="104" height="216" rx="16" fill="#fffaf5"/>
+          <path d="M210 140l40 15v31c0 28-17 47-40 57-23-10-40-29-40-57v-31z" fill="#f08a6e"/>
+          <path class="tick" d="M192 192l13 13 24-27" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <g transform="translate(316 78)"><path d="M10 34a12 12 0 0 1 2-24 16 16 0 0 1 30-4 11 11 0 0 1 8 21 9 9 0 0 1-4 7z" fill="#3a3150" stroke="#8f84ad" stroke-width="2.5"/><path d="M4 42L50 2" stroke="#f7a289" stroke-width="4" stroke-linecap="round"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Close -->
+  <section id="get" aria-labelledby="h-get">
+    <div class="wrap">
+      <span class="kicker">Free to start</span>
+      <h2 id="h-get">The basics stay free. Pro when you want more.</h2>
+      <p class="sub">No watermark, no weekly subscription, no credits. Pro is one purchase on Google Play.</p>
+      <div class="plans">
+        <div class="plan"><h3>Free</h3><p class="muted">Everything you need for great pages.</p>
+          <ul><li>Colouring page, Stencil and Sketch, unlimited</li><li>Every slider, touch-up and colouring in</li><li>Save, share, print and PDF, no watermark</li><li>Trace on the screen and with the camera</li><li>Colouring books and Recent with Keep</li></ul></div>
+        <div class="plan pro"><h3>Pro</h3><p class="muted">One purchase. Or try any Pro feature free for 24 hours with one short ad.</p>
+          <ul><li>Comic ink, Two-tone, Colour by numbers, Halftone, Three-tone, Blueprint and Dot to dot</li><li>Batch: up to 20 photos at once</li><li>Tracing sheets for names and words</li><li>SVG for cutting machines and sticker cut files</li><li>All 16 themes, and no ads</li></ul></div>
+      </div>
+      <div class="store" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5l11 9.5-11 9.5c-.6-.3-1-.9-1-1.6V4.1c0-.7.4-1.3 1-1.6z" fill="#34a853"/><path d="M15 12l3.5 3-12 7c-.6.3-1.3.4-1.9.1L15 12z" fill="#ea4335"/><path d="M15 12L4.6 1.9c.6-.3 1.3-.2 1.9.1l12 7L15 12z" fill="#4285f4"/><path d="M18.5 9l3 1.7c.9.5.9 2.1 0 2.6l-3 1.7L15 12z" fill="#fbbc04"/></svg>
+        <span><small>Coming soon to</small>Google Play</span>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <p><strong>Stencora</strong> – Any photo, ready to trace</p>
-    <p>© 2026 Avernex Studio · Android app <code>com.avernexstudio.stencora</code></p>
+    <p>© 2026 Avernex Studio · <a href="privacy/">Privacy Policy</a> · <a href="security/">Security</a> · <a href="../">Avernex Studio</a></p>
   </div>
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+<script src="script.js" defer></script>
+<script src="landing.js" defer></script>
 </body>
 </html>
