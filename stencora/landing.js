@@ -40,6 +40,9 @@
     if (i === shown) return;
     shown = i;
     items.forEach(function (li, j) { li.classList.toggle('on', j === i); });
+    // On phones the names are one scrolling row: keep the current one in the middle.
+    var list = items[i].parentNode;
+    if (list.scrollWidth > list.clientWidth + 2) list.scrollTo({ left: items[i].offsetLeft - list.clientWidth / 2 + items[i].offsetWidth / 2, behavior: 'smooth' });
     if (desc) desc.textContent = items[i].getAttribute('data-d');
     if (counter) counter.textContent = pad(i + 1) + ' / ' + pad(n);
   }

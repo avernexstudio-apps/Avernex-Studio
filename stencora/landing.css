@@ -1,5 +1,6 @@
 /* Stencora app page (index.html only), on top of style.css. The idea: tracing paper. A dotted paper ground, sheets
    laid at small angles and taped down, handwritten notes, and motion that traces: lines draw, photos turn into pages. */
+.lp main { overflow-x: clip; } /* tilted sheets may lean past the edge mid-animation */
 .lp section { position: relative; padding: clamp(72px, 11vh, 128px) 0; }
 .lp .wrap { width: min(1180px, 100% - 40px); }
 .lp h2 { font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.04; letter-spacing: -.025em; margin: 0 0 14px; font-weight: 800; }
@@ -172,9 +173,11 @@
   .styles-sec h2 { order: 1; font-size: clamp(1.5rem, 6vw, 2.2rem); margin: 0; }
   .styles-sec .sub, .style-desc { display: none; }
   /* Sized by the space left on screen and by the width (a 3:4 sheet must fit both). */
-  .stage-wrap { order: 2; margin-top: 14px; height: min(calc(100svh - var(--bar) - 260px), 560px, calc((100vw - 56px) * 4 / 3)); }
-  .style-list { order: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 16px 0 0; }
-  .style-list li { min-height: 36px; padding: 0 12px; border-radius: 99px; border: 1.5px solid color-mix(in srgb, var(--hero-ink) 20%, transparent); font-size: .85rem; opacity: .65; }
+  .stage-wrap { order: 2; margin-top: 14px; height: min(calc(100svh - var(--bar) - 200px), 560px, calc((100vw - 56px) * 4 / 3)); }
+  /* One scrolling row of chips that follows the current style (any number of styles fits one screen). */
+  .style-list { order: 3; display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; margin: 16px 0 0; width: 100%; max-width: none; overflow-x: auto; scrollbar-width: none; padding: 2px 30% 4px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .style-list::-webkit-scrollbar { display: none; }
+  .style-list li { flex: none; white-space: nowrap; min-height: 36px; padding: 0 12px; border-radius: 99px; border: 1.5px solid color-mix(in srgb, var(--hero-ink) 20%, transparent); font-size: .85rem; opacity: .65; }
   .style-list li em, .style-list li.on::after { display: none; }
   .style-list li.on { background: var(--accent); border-color: var(--accent); color: #2a140d; }
   .how-row { grid-template-columns: minmax(0, 1fr); gap: 36px; }
