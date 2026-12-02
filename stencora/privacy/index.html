@@ -1,70 +1,184 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stencora: Privacy Policy</title>
-<style>
-:root { --bg: #fff5ec; --fg: #3a2a26; --muted: #7a635b; --line: #f3dfd0; --link: #c9543a; }
-@media (prefers-color-scheme: dark) { :root { --bg: #221a17; --fg: #fbefe8; --muted: #c9b3a9; --line: #463832; --link: #f59a82; } }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
-h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; }
-h2 { font-size: 1.2rem; margin: 32px 0 8px; border-top: 1px solid var(--line); padding-top: 20px; }
-.muted { color: var(--muted); }
-a { color: var(--link); }
-</style>
+<title>Privacy Policy – Stencora</title>
+<meta name="description" content="Privacy Policy for Stencora. Your photos are turned into pages on your phone and never uploaded.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<main>
-<h1>Privacy Policy</h1>
-<p class="muted">Stencora (Android app <code>com.avernexstudio.stencora</code>). Last updated: December 2, 2026.</p>
-<p>Stencora turns your photos into colouring pages, stencils and line art. All of that work happens on your phone. The app has no accounts and works offline. This page explains what data the app handles and why.</p>
 
-<h2>Your photos stay on your phone</h2>
-<p>Photos you pick, take or share into Stencora are processed on your device. They are never uploaded to us or to anyone else. The app keeps a copy of each photo you turn into a page, the page's settings, any touch-up strokes and a small preview, so you can reopen your recent pages. It keeps your 30 most recent pages, plus any you choose to keep, and deletes older ones. Deleting a page in the app, or uninstalling the app, deletes these copies.</p>
+<header class="site-head wrap" id="top">
+  <div class="brandbar">
+    <img src="../icon.png" alt="Stencora app icon">
+    <a class="brand" href="../">Stencora<span>.</span></a>
+    <a class="studio" href="../../">Avernex Studio</a>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>Privacy Policy</h1>
+      <p class="tagline">Your photos never leave your phone.
+        <svg viewBox="0 0 320 14" aria-hidden="true"><path class="trace-line" d="M2 8C60 2 110 13 170 7S270 3 318 8"/></svg>
+      </p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 220 220" aria-hidden="true">
+      <g transform="rotate(-9 90 110)">
+        <rect x="26" y="44" width="112" height="140" rx="14" fill="var(--accent)" opacity=".35"/>
+        <circle cx="60" cy="82" r="13" fill="var(--paper)" opacity=".6"/>
+        <path d="M26 170l38-40 26 24 20-16 28 32z" fill="var(--paper)" opacity=".5"/>
+      </g>
+      <g transform="rotate(6 132 118)">
+        <rect x="74" y="36" width="122" height="160" rx="14" fill="var(--paper)"/>
+        <rect x="74" y="36" width="122" height="160" rx="14" fill="none" stroke="var(--trace)" stroke-opacity=".12" stroke-width="2"/>
+        <circle class="draw" cx="108" cy="78" r="13" stroke="var(--trace)" stroke-width="3" fill="none"/>
+        <path class="draw" d="M108 56v-6M108 106v-6M86 78h-6M136 78h-6M92 62l-4-4M124 94l4 4M124 62l4-4M92 94l-4 4" stroke="var(--trace)" stroke-width="3" stroke-linecap="round"/>
+        <circle class="draw" cx="158" cy="122" r="10" stroke="var(--trace)" stroke-width="3" fill="none"/>
+        <circle cx="146" cy="134" r="10" stroke="var(--trace)" stroke-width="3" fill="none" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+        <circle cx="170" cy="134" r="10" stroke="var(--trace)" stroke-width="3" fill="none" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+        <circle cx="158" cy="134" r="4.5" fill="var(--accent)"/>
+        <path d="M158 146v32" stroke="var(--trace)" stroke-width="3" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+        <path d="M90 182h84" stroke="var(--trace)" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      </g>
+      <path class="twinkle" d="M190 24q2 8 10 10-8 2-10 10-2-8-10-10 8-2 10-10z" fill="var(--accent)"/>
+      <path class="twinkle" d="M40 196q1.5 6 7 7.5-5.5 1.5-7 7.5-1.5-6-7-7.5 5.5-1.5 7-7.5z" fill="var(--accent)" style="animation-delay:1.2s"/>
+    </svg>
+  </div>
+  <p class="updated">Last updated: December 2, 2026 · Android app <code>com.avernexstudio.stencora</code></p>
+</header>
 
-<h2>Your profile and colouring books</h2>
-<p>You can give the app a first name and a profile picture for its greeting, and a photo for a colouring book's cover. These stay on your phone, in the app's own storage, and are used for nothing else. You can change or remove them in Settings and in the book screen. Uninstalling the app deletes them.</p>
+<main class="wrap layout">
+  <details class="toc" id="toc" open>
+    <summary>Contents</summary>
+    <nav aria-label="Privacy policy sections">
+      <ol>
+        <li><a href="#photos">1. Your photos and pages</a></li>
+        <li><a href="#profile">2. Your profile and books</a></li>
+        <li><a href="#camera">3. Camera and photos</a></li>
+        <li><a href="#background">4. Removing a background</a></li>
+        <li><a href="#saving">5. Saving, sharing, printing</a></li>
+        <li><a href="#collect">6. What we collect</a></li>
+        <li><a href="#ads">7. Advertising</a></li>
+        <li><a href="#purchases">8. Purchases</a></li>
+        <li><a href="#updates">9. App updates</a></li>
+        <li><a href="#permissions">10. Permissions</a></li>
+        <li><a href="#children">11. Children</a></li>
+        <li><a href="#rights">12. Your choices</a></li>
+        <li><a href="#changes">13. Changes</a></li>
+        <li><a href="#contact">14. Contact us</a></li>
+      </ol>
+    </nav>
+  </details>
 
-<h2>Camera and photos</h2>
-<p>When you tap <b>Take a photo</b>, the app asks for camera permission and opens your phone's camera. <b>Camera trace</b> shows the live camera view with your page on top so you can draw along it; nothing from the camera is recorded or saved. When you pick a photo, the app uses Android's photo picker, which shares only the photos you choose and needs no permission.</p>
+  <article>
+    <p class="lead">Stencora turns your photos into colouring pages, stencils and line art. All of that work happens on your phone. The app has no accounts and works offline. This page explains what data the app handles, and why.</p>
 
-<h2>Removing a background</h2>
-<p>If you use <b>Remove background</b>, or make a sticker from a photo whose background is still there, the app uses Google's ML Kit subject segmentation, which runs on your phone. The first time, Google Play services downloads the model to your phone. Your photo is not sent anywhere for this.</p>
+    <section id="photos">
+      <h2>1. Your photos and pages</h2>
+      <p class="callout">Photos you pick, take or share into Stencora are processed on your phone. They are never uploaded to us or to anyone else.</p>
+      <p>To let you reopen your recent pages, the app keeps, in its private storage on your phone:</p>
+      <ul>
+        <li><strong>A copy of each photo</strong> you turn into a page, its settings and any touch-up strokes.</li>
+        <li><strong>A small preview</strong> of each page.</li>
+      </ul>
+      <p>It keeps your 30 most recent pages, plus any you choose to keep, and deletes older ones. Deleting a page in the app, or uninstalling the app, deletes these copies.</p>
+    </section>
 
-<h2>Saving, sharing and printing</h2>
-<p>When you save a page to your gallery, the app asks for permission to add pictures. That permission lets it add pictures only; it cannot see the photos you already have. When you share a page or a PDF, or print, the app opens your phone's share sheet or print dialog and you choose where it goes.</p>
+    <section id="profile">
+      <h2>2. Your profile and colouring books</h2>
+      <p>You can give the app a first name and a profile picture for its greeting, and a photo for a colouring book's cover. These stay on your phone, in the app's own storage, and are used for nothing else. You can change or remove them in Settings and on the book screen; uninstalling the app deletes them.</p>
+    </section>
 
-<h2>What we collect</h2>
-<p>We, the developer, do not collect, store or sell any personal information. The app has no sign-in, no analytics of our own and no tracking of the photos or pages you make.</p>
+    <section id="camera">
+      <h2>3. Camera and photos</h2>
+      <p>When you tap <strong>Take a photo</strong>, the app asks for camera permission and opens your phone's camera. <strong>Camera trace</strong> shows the live camera view with your page on top, so you can draw along it; nothing from the camera is recorded or saved.</p>
+      <p>When you pick a photo, the app uses Android's photo picker, which shares only the photos you choose and needs no permission.</p>
+    </section>
 
-<h2>Advertising (Google AdMob)</h2>
-<p>Unless you have Pro, the app shows a small banner at the end of the Home, Recent and Settings screens, and an optional rewarded ad if you choose to unlock a theme, a Pro mode for a day, or batch for a day. No ads appear while you edit, touch up, print or trace. Ads are served by Google AdMob.</p>
-<ul>
-<li>The app requests non-personalized ads only.</li>
-<li>In regions where it is required (such as the EEA, the UK and Switzerland), the app asks for your consent before any ads load, using Google's consent form. You can change your choice at any time in Settings, under <b>Ad privacy choices</b>.</li>
-<li>To serve and measure ads and to prevent fraud, Google may collect information such as your device's advertising ID, IP address, and ad views and taps. Google handles this under its own policies: <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</li>
-<li>You can reset or delete your advertising ID in your phone's settings (Google, then Ads).</li>
-</ul>
+    <section id="background">
+      <h2>4. Removing a background</h2>
+      <p>If you use <strong>Remove background</strong>, or make a sticker from a photo whose background is still there, the app uses Google's ML Kit subject segmentation, which runs on your phone. The first time, Google Play services downloads the model to your phone. Your photo is not sent anywhere for this.</p>
+    </section>
 
-<h2>Purchases</h2>
-<p>Stencora Pro is a one-time purchase handled by Google Play. We do not see your payment details; Google tells the app only that your account owns Pro.</p>
+    <section id="saving">
+      <h2>5. Saving, sharing and printing</h2>
+      <p>When you save a page to your gallery, the app asks for permission to add pictures. That permission lets it add pictures only; it cannot see the photos you already have. When you share a page, a PDF or a sticker, or print, the app opens your phone's share sheet or print dialog, and you choose where it goes. When you save an SVG to a folder, Android asks you to choose the folder, and the app can use only that one.</p>
+    </section>
 
-<h2>App updates</h2>
-<p>To deliver fixes without a store update, the app checks Expo's update service (EAS Update) when it starts. That request includes technical details needed to pick the right update, such as the app version, platform and update channel. It contains nothing you made in the app.</p>
+    <section id="collect">
+      <h2>6. What we collect</h2>
+      <p class="callout">We, the developer, do not collect, store or sell any personal information.</p>
+      <p>The app has no sign-in, no analytics of our own and no tracking of the photos or pages you make. We run no servers, so there is nowhere for your data to go.</p>
+    </section>
 
-<h2>Permissions</h2>
-<p>Camera, only when you take a photo or use camera trace, and adding pictures to your gallery, only when you save a page. The app does not access your microphone, contacts or location.</p>
+    <section id="ads">
+      <h2>7. Advertising (Google AdMob)</h2>
+      <p>Unless you have Pro, the app shows a small banner at the end of the Home, Recent and Settings screens, and an optional rewarded ad if you choose to unlock a theme, a Pro mode for a day, or batch for a day. No ads appear while you edit, touch up, print or trace.</p>
+      <ul>
+        <li>The app requests <strong>non-personalized ads</strong> only.</li>
+        <li>Where it is required (such as the EEA, the UK and Switzerland), the app asks for your consent before any ads load, using Google's consent form. You can change your choice at any time in Settings, under <strong>Ad privacy choices</strong>.</li>
+        <li>To serve and measure ads and to prevent fraud, Google may collect information such as your device's advertising ID, IP address, and ad views and taps, under its own policies: the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from apps that use its services</a>.</li>
+        <li>You can reset or delete your advertising ID in your phone's settings (Google, then Ads).</li>
+      </ul>
+    </section>
 
-<h2>Children</h2>
-<p>Stencora is made for adults: parents, teachers, crafters and artists. It is not directed at children under 13 and does not knowingly collect personal information from children.</p>
+    <section id="purchases">
+      <h2>8. Purchases</h2>
+      <p>Stencora Pro is a one-time purchase handled by Google Play. We do not see your payment details; Google tells the app only that your account owns Pro.</p>
+    </section>
 
-<h2>Changes</h2>
-<p>If this policy changes, the new version will be posted on this page with a new date.</p>
+    <section id="updates">
+      <h2>9. App updates</h2>
+      <p>To deliver fixes without a store update, the app checks Expo's update service (EAS Update) when it starts. That request includes only the technical details needed to pick the right update, such as the app version, platform and update channel. It contains nothing you made in the app.</p>
+    </section>
 
-<h2>Contact</h2>
-<p>Questions about this policy or your data: open an issue at <a href="https://github.com/avernexstudio-apps/Avernex-Studio/issues">github.com/avernexstudio-apps/Avernex-Studio/issues</a> (please don't post personal details there). See also our <a href="../security/">Security page</a>.</p>
+    <section id="permissions">
+      <h2>10. Permissions</h2>
+      <ul>
+        <li><strong>Camera</strong>: only when you take a photo or use camera trace.</li>
+        <li><strong>Add pictures to your gallery</strong>: only when you save a page.</li>
+      </ul>
+      <p>The app does not access your microphone, contacts or location.</p>
+    </section>
+
+    <section id="children">
+      <h2>11. Children</h2>
+      <p>Stencora is made for adults: parents, teachers, crafters and artists, who may use it to make pages for children. It is not directed at children under 13 and does not knowingly collect personal information from anyone, including children.</p>
+    </section>
+
+    <section id="rights">
+      <h2>12. Your choices</h2>
+      <ul>
+        <li><strong>Delete a page:</strong> in Recent, tap ⋯ then Delete.</li>
+        <li><strong>Remove your profile picture or name:</strong> in Settings.</li>
+        <li><strong>Delete everything:</strong> uninstall the app, or clear its data in Android settings.</li>
+        <li><strong>Ads:</strong> change your consent in Settings → Ad privacy choices, or remove ads with Pro.</li>
+      </ul>
+    </section>
+
+    <section id="changes">
+      <h2>13. Changes to this policy</h2>
+      <p>If this policy changes, the new version will be posted on this page with a new "Last updated" date.</p>
+    </section>
+
+    <section id="contact">
+      <h2>14. Contact us</h2>
+      <p>Questions about this policy or your data? Open an issue on our studio's GitHub page. Please don't post personal details there.</p>
+      <p class="contact"><a href="https://github.com/avernexstudio-apps/Avernex-Studio/issues" target="_blank" rel="noopener noreferrer">github.com/avernexstudio-apps/Avernex-Studio/issues</a></p>
+      <p>See also how Stencora keeps your data safe: <a href="../security/">Security</a>.</p>
+    </section>
+  </article>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Stencora</strong> – Any photo, ready to trace</p>
+    <p>© 2026 Avernex Studio · <a href="../security/">Security</a> · <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+<script src="../script.js"></script>
 </body>
 </html>

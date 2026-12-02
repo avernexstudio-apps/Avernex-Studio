@@ -1,30 +1,74 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stencora · Avernex Studio</title>
-<style>
-:root { --bg: #fff5ec; --fg: #3a2a26; --muted: #7a635b; --line: #f3dfd0; --link: #c9543a; }
-@media (prefers-color-scheme: dark) { :root { --bg: #221a17; --fg: #fbefe8; --muted: #c9b3a9; --line: #463832; --link: #f59a82; } }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
-h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; }
-.muted { color: var(--muted); }
-a { color: var(--link); }
-li { margin: 6px 0; }
-</style>
+<title>Stencora – Any photo, ready to trace</title>
+<meta name="description" content="Stencora turns your photos into colouring pages, stencils and line art, entirely on your phone, with print-ready PDFs.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-<h1>Stencora</h1>
-<p class="muted">Any photo, ready to trace. By Avernex Studio.</p>
-<p>Stencora turns your photos into colouring pages, stencils and line art, entirely on your phone, with print-ready PDFs.</p>
-<ul>
-<li><a href="privacy/">Privacy Policy</a></li>
-<li><a href="security/">Security</a></li>
-<li><a href="../">Avernex Studio</a></li>
-</ul>
+
+<header class="site-head wrap" id="top">
+  <div class="brandbar">
+    <img src="icon.png" alt="Stencora app icon">
+    <a class="brand" href="./">Stencora<span>.</span></a>
+    <a class="studio" href="../">Avernex Studio</a>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>Any photo,<br>ready to trace</h1>
+      <p class="tagline">Colouring pages, stencils and line art, made on your phone.
+        <svg viewBox="0 0 320 14" aria-hidden="true"><path class="trace-line" d="M2 8C60 2 110 13 170 7S270 3 318 8"/></svg>
+      </p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 220 220" aria-hidden="true">
+      <g transform="rotate(-9 90 110)">
+        <rect x="26" y="44" width="112" height="140" rx="14" fill="var(--accent)" opacity=".35"/>
+        <circle cx="60" cy="82" r="13" fill="var(--paper)" opacity=".6"/>
+        <path d="M26 170l38-40 26 24 20-16 28 32z" fill="var(--paper)" opacity=".5"/>
+      </g>
+      <g transform="rotate(6 132 118)">
+        <rect x="74" y="36" width="122" height="160" rx="14" fill="var(--paper)"/>
+        <rect x="74" y="36" width="122" height="160" rx="14" fill="none" stroke="var(--trace)" stroke-opacity=".12" stroke-width="2"/>
+        <circle class="draw" cx="108" cy="78" r="13" stroke="var(--trace)" stroke-width="3" fill="none"/>
+        <path class="draw" d="M108 56v-6M108 106v-6M86 78h-6M136 78h-6M92 62l-4-4M124 94l4 4M124 62l4-4M92 94l-4 4" stroke="var(--trace)" stroke-width="3" stroke-linecap="round"/>
+        <circle class="draw" cx="158" cy="122" r="10" stroke="var(--trace)" stroke-width="3" fill="none"/>
+        <circle cx="146" cy="134" r="10" stroke="var(--trace)" stroke-width="3" fill="none" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+        <circle cx="170" cy="134" r="10" stroke="var(--trace)" stroke-width="3" fill="none" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+        <circle cx="158" cy="134" r="4.5" fill="var(--accent)"/>
+        <path d="M158 146v32" stroke="var(--trace)" stroke-width="3" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+        <path d="M90 182h84" stroke="var(--trace)" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      </g>
+      <path class="twinkle" d="M190 24q2 8 10 10-8 2-10 10-2-8-10-10 8-2 10-10z" fill="var(--accent)"/>
+      <path class="twinkle" d="M40 196q1.5 6 7 7.5-5.5 1.5-7 7.5-1.5-6-7-7.5 5.5-1.5 7-7.5z" fill="var(--accent)" style="animation-delay:1.2s"/>
+    </svg>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="cards">
+    <a class="card" href="privacy/">
+      <h2>Privacy Policy</h2>
+      <p>What Stencora handles and why. In short: your photos never leave your phone.</p>
+      <span class="go">Read the policy →</span>
+    </a>
+    <a class="card" href="security/">
+      <h2>Security</h2>
+      <p>How your pages stay safe, what goes online (very little), and how to report a problem.</p>
+      <span class="go">Read about security →</span>
+    </a>
+  </div>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Stencora</strong> – Any photo, ready to trace</p>
+    <p>© 2026 Avernex Studio · Android app <code>com.avernexstudio.stencora</code></p>
+  </div>
+</footer>
 </body>
 </html>

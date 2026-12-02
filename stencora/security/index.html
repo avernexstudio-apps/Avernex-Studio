@@ -1,64 +1,144 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stencora: Security</title>
-<style>
-:root { --bg: #fff5ec; --fg: #3a2a26; --muted: #7a635b; --line: #f3dfd0; --link: #c9543a; }
-@media (prefers-color-scheme: dark) { :root { --bg: #221a17; --fg: #fbefe8; --muted: #c9b3a9; --line: #463832; --link: #f59a82; } }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
-h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; }
-h2 { font-size: 1.2rem; margin: 32px 0 8px; border-top: 1px solid var(--line); padding-top: 20px; }
-.muted { color: var(--muted); }
-a { color: var(--link); }
-</style>
+<title>Security – Stencora</title>
+<meta name="description" content="How Stencora keeps your photos and pages safe: everything stays on your phone, no account, no servers.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<main>
-<h1>Security</h1>
-<p class="muted">Stencora (Android app <code>com.avernexstudio.stencora</code>). Last updated: December 2, 2026.</p>
-<p>Stencora is built so that there is as little as possible to protect: your photos and pages never leave your phone, there is no account, and we run no servers. This page explains how that works and how to tell us about a problem.</p>
 
-<h2>Everything happens on your phone</h2>
-<p>Turning a photo into a page, removing a background, finding colour-by-numbers areas, placing dot-to-dot dots, making stickers, PDFs and SVG files: all of it runs on your device. Stencora has no server of its own, so there is nowhere for your photos to be uploaded, leaked or stolen from.</p>
+<header class="site-head wrap" id="top">
+  <div class="brandbar">
+    <img src="../icon.png" alt="Stencora app icon">
+    <a class="brand" href="../">Stencora<span>.</span></a>
+    <a class="studio" href="../../">Avernex Studio</a>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>Security</h1>
+      <p class="tagline">Nothing to steal: it all stays on your phone.
+        <svg viewBox="0 0 320 14" aria-hidden="true"><path class="trace-line" d="M2 8C60 2 110 13 170 7S270 3 318 8"/></svg>
+      </p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 220 220" aria-hidden="true">
+      <g transform="rotate(-8 92 112)">
+        <rect x="30" y="46" width="108" height="138" rx="14" fill="var(--accent)" opacity=".3"/>
+        <path d="M44 160l30-30 22 20 16-12 26 26" fill="none" stroke="var(--paper)" stroke-width="5" stroke-linejoin="round" opacity=".6"/>
+      </g>
+      <g transform="rotate(5 132 118)">
+        <rect x="74" y="36" width="122" height="160" rx="14" fill="var(--paper)"/>
+        <rect x="74" y="36" width="122" height="160" rx="14" fill="none" stroke="var(--trace)" stroke-opacity=".12" stroke-width="2"/>
+        <path class="draw" d="M135 62l34 13v26c0 24-15 40-34 49-19-9-34-25-34-49V75z" fill="none" stroke="var(--trace)" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M135 62l34 13v26c0 24-15 40-34 49" fill="var(--accent)" opacity=".85"/>
+        <path class="draw" d="M120 105l11 11 20-22" fill="none" stroke="var(--trace)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M98 176h74" stroke="var(--trace)" stroke-width="3" stroke-dasharray="0.1 7" stroke-linecap="round"/>
+      </g>
+      <path class="twinkle" d="M192 22q2 8 10 10-8 2-10 10-2-8-10-10 8-2 10-10z" fill="var(--accent)"/>
+      <path class="twinkle" d="M38 198q1.5 6 7 7.5-5.5 1.5-7 7.5-1.5-6-7-7.5 5.5-1.5 7-7.5z" fill="var(--accent)" style="animation-delay:1.2s"/>
+    </svg>
+  </div>
+  <p class="updated">Last updated: December 2, 2026 · Android app <code>com.avernexstudio.stencora</code></p>
+</header>
 
-<h2>Where your data is kept</h2>
-<p>Your recent pages, their photos, your settings and your profile name and picture are stored in Stencora's private app storage on your phone. Android keeps this storage separate from other apps: other apps can't read it. It is deleted when you delete a page in the app or uninstall Stencora. Pictures and PDFs you choose to save to your gallery, a folder, or share with another app are then in your control and stay there.</p>
+<main class="wrap layout">
+  <details class="toc" id="toc" open>
+    <summary>Contents</summary>
+    <nav aria-label="Security sections">
+      <ol>
+        <li><a href="#device">1. On your phone</a></li>
+        <li><a href="#storage">2. Where data is kept</a></li>
+        <li><a href="#account">3. No account</a></li>
+        <li><a href="#permissions">4. Permissions</a></li>
+        <li><a href="#network">5. What goes online</a></li>
+        <li><a href="#incoming">6. Files from other apps</a></li>
+        <li><a href="#updates">7. Updates</a></li>
+        <li><a href="#report">8. Report a problem</a></li>
+        <li><a href="#changes">9. Changes</a></li>
+      </ol>
+    </nav>
+  </details>
 
-<h2>No account, no password</h2>
-<p>Stencora has no sign-in, so there is no account to break into and no password for us to store. Pro is a Google Play purchase: Google handles the payment, and the app only learns that your Google account owns Pro.</p>
+  <article>
+    <p class="lead">Stencora is built so that there is as little as possible to protect: your photos and pages never leave your phone, there is no account, and we run no servers. Here is how that works, and how to tell us about a problem.</p>
 
-<h2>Permissions, and only when needed</h2>
-<ul>
-<li><b>Camera</b>: asked only when you take a photo or use camera trace. Nothing from the camera is recorded or saved unless you take a photo.</li>
-<li><b>Add pictures to your gallery</b>: asked only when you save. It lets the app add pictures, not see the photos you already have.</li>
-<li><b>Photos</b>: chosen through Android's photo picker, which shares only the photos you pick and needs no permission.</li>
-<li><b>Folders</b>: when you save an SVG to a folder, Android asks you to choose the folder; the app can use only that one.</li>
-</ul>
-<p>Stencora does not ask for your location, contacts, microphone or call log.</p>
+    <section id="device">
+      <h2>1. Everything happens on your phone</h2>
+      <p class="callout">Stencora has no server of its own, so there is nowhere for your photos to be uploaded, leaked or stolen from.</p>
+      <p>Turning a photo into a page, removing a background, finding colour-by-numbers areas, placing dot-to-dot dots, and making stickers, PDFs and SVG files: all of it runs on your device.</p>
+    </section>
 
-<h2>What connects to the internet</h2>
-<p>Only three things, none of which carry your photos or pages:</p>
-<ul>
-<li><b>Ads</b> (Google AdMob), unless you have Pro: a banner on a few screens and optional rewarded ads. Non-personalized ads only, with a consent form where the law requires it. Details in the <a href="../privacy/">Privacy Policy</a>.</li>
-<li><b>App updates</b> (Expo EAS Update): the app checks for fixes when it starts, sending only technical details such as the app version.</li>
-<li><b>Google Play services</b>: downloads the on-device model for Remove background the first time you use it, and handles Pro purchases.</li>
-</ul>
-<p>Everything else works offline, including every style, printing, tracing and saving.</p>
+    <section id="storage">
+      <h2>2. Where your data is kept</h2>
+      <p>Your recent pages, their photos, your settings, and your profile name and picture are stored in Stencora's private app storage on your phone.</p>
+      <ul>
+        <li><strong>Private to Stencora:</strong> Android keeps this storage separate, so other apps can't read it.</li>
+        <li><strong>Deleted with the app:</strong> a page's files go when you delete it in the app; everything goes when you uninstall Stencora.</li>
+        <li><strong>Yours once saved:</strong> pictures and PDFs you save to your gallery or a folder, or share with another app, are then in your control and stay there.</li>
+      </ul>
+    </section>
 
-<h2>Files from other apps</h2>
-<p>When another app shares a picture into Stencora, it is read as an image only, copied into Stencora's private storage, and processed on your phone. Links that open Stencora can only open its own screens; they can't run code or reach your files.</p>
+    <section id="account">
+      <h2>3. No account, no password</h2>
+      <p>Stencora has no sign-in, so there is no account to break into and no password for us to store. Pro is a Google Play purchase: Google handles the payment, and the app only learns that your Google account owns Pro.</p>
+    </section>
 
-<h2>Updates and how the app is made</h2>
-<p>Stencora is distributed through Google Play, which checks every version before it reaches you. Small fixes can also arrive through Expo's update service, which only delivers updates we publish for this app, over an encrypted connection.</p>
+    <section id="permissions">
+      <h2>4. Permissions, only when needed</h2>
+      <ul>
+        <li><strong>Camera:</strong> asked only when you take a photo or use camera trace. Nothing from the camera is recorded or saved unless you take a photo.</li>
+        <li><strong>Add pictures to your gallery:</strong> asked only when you save. It lets the app add pictures, not see the photos you already have.</li>
+        <li><strong>Photos:</strong> chosen through Android's photo picker, which shares only the photos you pick and needs no permission.</li>
+        <li><strong>Folders:</strong> when you save an SVG to a folder, Android asks you to choose it, and the app can use only that one.</li>
+      </ul>
+      <p>Stencora does not ask for your location, contacts, microphone or call log.</p>
+    </section>
 
-<h2>Report a security problem</h2>
-<p>If you think you've found a security or privacy problem in Stencora, please tell us by opening an issue at <a href="https://github.com/avernexstudio-apps/Avernex-Studio/issues">github.com/avernexstudio-apps/Avernex-Studio/issues</a>. Describe what you found and how to see it, but please don't post personal details or anything that would let others misuse the problem before it's fixed. We'll look into every report and fix confirmed problems in the next update.</p>
+    <section id="network">
+      <h2>5. What connects to the internet</h2>
+      <p>Only three things, and none of them carry your photos or pages:</p>
+      <ul>
+        <li><strong>Ads</strong> (Google AdMob), unless you have Pro: a banner on a few screens and optional rewarded ads. Non-personalized only, with a consent form where the law requires it. Details in the <a href="../privacy/#ads">Privacy Policy</a>.</li>
+        <li><strong>App updates</strong> (Expo EAS Update): the app checks for fixes when it starts, sending only technical details such as the app version.</li>
+        <li><strong>Google Play services:</strong> download the on-device model for Remove background the first time you use it, and handle Pro purchases.</li>
+      </ul>
+      <p>Everything else works offline, including every style, printing, tracing and saving.</p>
+    </section>
 
-<h2>Changes</h2>
-<p>If this page changes, the new version will be posted here with a new date.</p>
+    <section id="incoming">
+      <h2>6. Files from other apps</h2>
+      <p>When another app shares a picture into Stencora, it is read as an image only, copied into Stencora's private storage, and processed on your phone. Links that open Stencora can only open its own screens; they can't run code or reach your files.</p>
+    </section>
+
+    <section id="updates">
+      <h2>7. Updates and how the app reaches you</h2>
+      <p>Stencora is distributed through Google Play, which checks every version before it reaches you. Small fixes can also arrive through Expo's update service, which only delivers updates we publish for this app, over an encrypted connection.</p>
+    </section>
+
+    <section id="report">
+      <h2>8. Report a security problem</h2>
+      <p>Think you've found a security or privacy problem in Stencora? Please tell us by opening an issue on our studio's GitHub page. Describe what you found and how to see it, but please don't post personal details, or anything that would let others misuse the problem before it's fixed.</p>
+      <p class="contact"><a href="https://github.com/avernexstudio-apps/Avernex-Studio/issues" target="_blank" rel="noopener noreferrer">github.com/avernexstudio-apps/Avernex-Studio/issues</a></p>
+      <p>We look into every report and fix confirmed problems in the next update.</p>
+    </section>
+
+    <section id="changes">
+      <h2>9. Changes</h2>
+      <p>If this page changes, the new version will be posted here with a new "Last updated" date.</p>
+    </section>
+  </article>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Stencora</strong> – Any photo, ready to trace</p>
+    <p>© 2026 Avernex Studio · <a href="../privacy/">Privacy Policy</a> · <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+<script src="../script.js"></script>
 </body>
 </html>
