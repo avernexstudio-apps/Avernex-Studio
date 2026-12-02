@@ -1,5 +1,5 @@
 // Stencora app page motion. The theme is tracing: lines draw, a pencil travels, photos turn into pages.
-// 1 Hero: enters on load; scrolling away turns the phone's photo fully into the page.
+// 1 Hero: enters on load; scrolling away turns the phone's photo fully into the page and tucks the sheets behind it.
 // 2 Styles: pinned; each style is traced over the last by a moving line, snapping style to style.
 // 3 Steps: a pencil follows the dotted line through the three steps.
 // 4 Made for: each card's photo turns into its page as it scrolls up.
@@ -68,8 +68,7 @@
   tl.from('[data-enter]', { y: 30, opacity: 0, duration: .8, stagger: .08 })
     .to(under, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut' }, .55)
     .from('.phone', { y: 80, opacity: 0, rotate: 4, duration: 1.05 }, .15)
-    .from('.backsheet.a', { x: 120, rotate: 0, opacity: 0, duration: 1 }, .55)
-    .from('.backsheet.b', { x: -120, rotate: 0, opacity: 0, duration: 1 }, .65)
+    .from('.backsheet', { opacity: 0, duration: .8, stagger: .1 }, .5)
     .from('.note', { opacity: 0, y: 8, duration: .5, stagger: .15 }, 1.3)
     .to(notes, { strokeDashoffset: 0, duration: .6, stagger: .15, ease: 'power2.out' }, 1.4);
   if (cmp) {
@@ -78,14 +77,17 @@
     tl.to(sweep, { v: 50, duration: 1.5, ease: 'power2.inOut', onUpdate: function () { if (!touched) setSplit(sweep.v); } }, .8);
   }
 
-  // Leaving the hero: the photo becomes the whole page, the phone eases back, the notes go.
+  // Leaving the hero: the photo becomes the whole page, the phone eases back, the sheets tuck in behind it, the notes go.
   var heroOut = { v: 50 };
   gsap.timeline({ scrollTrigger: { trigger: '.hero-sec', start: 'top top', end: 'bottom top', scrub: .6 } })
     .to(heroOut, { v: 0, ease: 'none', onUpdate: function () { if (!touched && !tl.isActive()) setSplit(heroOut.v); } }, 0)
     .to('.phone', { y: -50, scale: .94, ease: 'none' }, 0)
-    .to('.backsheet.a', { x: -40, y: -30, rotate: -16, ease: 'none' }, 0)
-    .to('.backsheet.b', { x: 40, y: 30, rotate: 14, ease: 'none' }, 0)
     .to('.note', { opacity: 0, ease: 'none', duration: .3 }, 0);
+  // The sheets slide in behind the phone over the first half of the scroll away from the hero, and come back out on
+  // the way back up. (Visible at rest; never fly out.)
+  gsap.timeline({ scrollTrigger: { trigger: '.hero-sec', start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * .5); }, scrub: .5 } })
+    .to('.backsheet.a', { xPercent: 100, rotate: 0, scale: .9, ease: 'power2.out' }, 0)
+    .to('.backsheet.b', { xPercent: -100, rotate: 0, scale: .9, ease: 'power2.out' }, 0);
 
   // ---- 2 Styles: pinned, traced style by style ----
   var pencil = $('[data-pencil]');
