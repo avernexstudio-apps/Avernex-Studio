@@ -128,7 +128,7 @@
     gsap.timeline({ scrollTrigger: { trigger: '[data-how]', start: 'top 72%', end: 'bottom 60%', scrub: .6,
       onUpdate: function (self) { steps.forEach(function (s, k) { s.classList.toggle('lit', self.progress >= k / (steps.length - 1) - .02); }); } } })
       .to(howPath, { strokeDashoffset: 0, ease: 'none' }, 0)
-      .to(howPencil, { motionPath: { path: howPath, align: howPath, alignOrigin: [0.5, 0.5] }, ease: 'none' }, 0);
+      .to(howPencil, { motionPath: { path: howPath, align: howPath, alignOrigin: [0.252, 0.854] }, ease: 'none' }, 0);
   } else {
     steps.forEach(function (s) { s.classList.add('lit'); });
   }
