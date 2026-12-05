@@ -206,7 +206,8 @@ li { margin-bottom: .55rem; }
 li::marker { color: var(--stamp); }
 .callout { position: relative; border-radius: 14px; background: var(--sky); color: var(--ink); padding: 16px 20px; font-weight: 700; border-left: 6px solid var(--sea); }
 .note { border-left-color: var(--stamp); background: color-mix(in srgb, var(--stamp) 13%, var(--surface)); }
-.contact a { font-weight: 800; font-size: 1.1rem; word-break: break-word; }
+.contact { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+.contact-note { font-size: .9rem; color: var(--muted); }
 table.bands { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .98rem; }
 table.bands th, table.bands td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 2px dashed var(--line); }
 table.bands thead th { font-family: var(--display); font-size: 1.05rem; color: var(--sea-ink); }
