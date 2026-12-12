@@ -71,7 +71,8 @@
     var w = c.closest('.world'), game = c.classList.contains('game');
     var col = w ? getComputedStyle(w).getPropertyValue('--wc') : getComputedStyle(R).getPropertyValue(key === 'tapout' ? '--c-creative' : '--c-utilities');
     var im = c.querySelector('.app__icon, .game__icon'), link = c.querySelector('.app__link');
-    var shots = key === 'weatherling' ? $$('.phones img', c) : key === 'stencora' ? $$('#compare img') : [];
+    var shots = key === 'weatherling' ? $$('.phones img', c) : key === 'stencora' ? $$('#compare img') :
+      (c.dataset.shots || '').split('|').filter(Boolean).map(function (s) { var p = s.split(':'), i = new Image(); i.src = 'img/work/' + p[0] + '.webp'; i.alt = p[1]; return i });
     return {
       name: c.querySelector('h4, h3').textContent, col: col.trim(),
       world: game ? 'Games · 3D' : w.querySelector('.world__num').textContent + ' · ' + w.querySelector('h3').textContent,
