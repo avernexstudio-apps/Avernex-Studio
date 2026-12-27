@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcavista: Free Scientific Calculator App for Android</title>
+<meta name="description" content="A free scientific calculator app for Android with 70 designs, 204 colour themes and 23 tools for loans, currency, units and more. Coming to Google Play.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://avernexstudio-apps.github.io/Avernex-Studio/calcavista/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Calcavista"><meta property="og:title" content="Calcavista: one calculator, 70 worlds"><meta property="og:description" content="A free calculator for Android that changes what it is made of. 70 worlds, 204 themes, 23 tools."><meta property="og:url" content="https://avernexstudio-apps.github.io/Avernex-Studio/calcavista/"><meta property="og:image" content="https://avernexstudio-apps.github.io/Avernex-Studio/calcavista/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Calcavista calculator in front of its name"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Calcavista","operatingSystem":"Android 7 or newer","applicationCategory":"UtilitiesApplication","description":"A free calculator with 70 worlds, 204 themes, a full scientific keypad and 23 everyday tools.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Avernex Studio","url":"https://avernexstudio-apps.github.io/Avernex-Studio/"}}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("calcavista-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro","veiled");setTimeout(function(){document.documentElement.classList.remove("intro","veiled")},20000)}</script>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/clay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="models/clay.glb" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css?v=5c6d52f5">
+<link rel="stylesheet" href="landing.css?v=7f82d2ab">
+<noscript><style>.stage .still{display:block}.calc,.now,.menu-btn,.theme-toggle,.pad,.show{display:none}</style></noscript>
+<script src="landing.js?v=320cebf9" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="bar">
+  <a class="brand" href="./">
+    <svg viewBox="0 0 30 34" aria-hidden="true"><rect width="30" height="34" rx="8" fill="currentColor"/><rect x="5" y="5" width="20" height="8" rx="3" fill="var(--ground)"/><g fill="var(--ground)"><rect x="5" y="16" width="9" height="5.5" rx="2.4"/><rect x="16" y="16" width="9" height="5.5" rx="2.4"/><rect x="5" y="23.5" width="9" height="5.5" rx="2.4"/></g><rect x="16" y="23.5" width="9" height="5.5" rx="2.4" fill="var(--hot)"/></svg>
+    <span>Calcavista</span>
+  </a>
+  <span class="where" aria-hidden="true"></span>
+  <nav id="nav" aria-label="Main">
+    <i class="pill" aria-hidden="true"></i>
+    <a href="#worlds">Worlds</a>
+    <a href="#scientific">Scientific</a>
+    <a href="#tools">Tools</a>
+    <a href="#widget">Widget</a>
+    <a href="#questions">Questions</a>
+    <a href="guide/">Guide</a>
+    <a href="blog/">Blog</a>
+  </nav>
+  <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false"><span><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"></svg></span></button>
+  <a class="go" href="#get">Coming soon</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 8h16"/><path class="m2" d="M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero and preloader are one scene: the window is the calculator's display, counting through the 70 worlds; the camera pulls back and the name is standing behind it -->
+  <div class="hero">
+    <span class="mark" data-mark="themes"></span><span class="mark" data-mark="worlds"></span><span class="mark" data-mark="scientific"></span>
+    <div class="stage">
+      <div class="word" aria-hidden="true"><span class="word-l">CALCA</span><span class="word-r">VISTA</span></div>
+      <i class="cover"></i>
+      <!-- the display, close up: its 347 x 219 screen covers the window. F is the number's size in the app's own pixels -->
+      <svg class="plan" viewBox="0 0 333.65 210.58" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><text class="count" x="50%" y="50%" dy=".2em">1</text><text class="name" x="50%" y="50%" dy="3.23em">Soft Clay</text></svg>
+      <script>(function(p,u){u=Math.max(innerWidth/347,innerHeight/219)*1.04;p.style.fontSize=Math.min(innerWidth/u*.66,innerHeight/u*.8)+"px"})(document.querySelector(".plan"))</script>
+      <img class="still" src="img/hero.webp" alt="The Calcavista calculator in Soft Clay: a green display frame, pink number keys and blue sign keys" loading="lazy">
+      <canvas class="calc" aria-hidden="true"></canvas>
+      <div class="themes" aria-hidden="true"><p class="lead">204 themes. <br>Any of them, in any world.</p><div class="window"><div class="roll"></div></div></div>
+      <div class="worlds"><h2 class="sr">70 worlds</h2>
+        <!-- worlds -->
+      <article class="world left"><h3 class="" style="font-family:W-typewriter,Anybody,sans-serif">Typewriter</h3><p>Round keys and a sheet of paper.</p></article>
+        <article class="world right"><h3 class="long" style="font-family:W-chocolate,Anybody,sans-serif">Chocolate Bar</h3><p>Best broken into squares.</p></article>
+        <article class="world left"><h3 class="" style="font-family:W-truckart,Anybody,sans-serif">Truck Art</h3><p>Horn OK please, sums OK too.</p></article>
+        <article class="world right"><h3 class="long" style="font-family:W-chrome,Anybody,sans-serif">Liquid Chrome</h3><p>Poured, polished, precise.</p></article>
+        <article class="world left"><h3 class="" style="font-family:W-gems,Anybody,sans-serif">Cut Gems</h3><p>Flawless to the last digit.</p></article>
+      <!-- /worlds --></div>
+      <div class="sci"><h2><span>Basic when you want it.</span> <span>Scientific when you need it.</span></h2><p>One tap brings 15 more keys<span class="more">: sine, logs, powers, roots and brackets</span>. The 2nd key holds 17 more functions.</p></div>
+      <div class="hero-foot">
+        <h1>One calculator. 70 worlds.</h1>
+        <a class="btn" href="#themes">See it change <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <p class="now">World: <b>Soft Clay</b> · Theme: <b class="look-name">Original</b><br>Press the keys. Each = brings a new theme.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- shown when nothing moves: Reduce motion, no 3D or no JavaScript. The film above tells the same story -->
+  <div class="plain" id="themes">
+    <section id="worlds"><h2>70 worlds</h2><p>Each one has its own keys, display and lettering.</p>
+      <ul><!-- pictures -->
+      <li><img src="img/worlds/typewriter.webp" width="396" height="642" loading="lazy" alt="The calculator in Typewriter"><b>Typewriter</b> Round keys and a sheet of paper.</li>
+      <li><img src="img/worlds/chocolate.webp" width="396" height="642" loading="lazy" alt="The calculator in Chocolate Bar"><b>Chocolate Bar</b> Best broken into squares.</li>
+      <li><img src="img/worlds/truckart.webp" width="396" height="642" loading="lazy" alt="The calculator in Truck Art"><b>Truck Art</b> Horn OK please, sums OK too.</li>
+      <li><img src="img/worlds/chrome.webp" width="396" height="642" loading="lazy" alt="The calculator in Liquid Chrome"><b>Liquid Chrome</b> Poured, polished, precise.</li>
+      <li><img src="img/worlds/gems.webp" width="396" height="642" loading="lazy" alt="The calculator in Cut Gems"><b>Cut Gems</b> Flawless to the last digit.</li>
+      <!-- /pictures --></ul></section>
+    <section id="scientific"><h2>Basic when you want it. Scientific when you need it.</h2><p>One tap brings 15 more keys: sine, logs, powers, roots and brackets. The 2nd key holds 17 more functions.</p>
+      <img src="img/worlds/scientific.webp" width="786" height="1640" loading="lazy" alt="The scientific keypad in Soft Clay"></section>
+  </div>
+
+  <section class="tools" id="tools">
+    <header><h2>23 tools, and they dress up too.</h2><p>Loans, currency, age, BMI, fuel, grades. Every tool wears the world you picked.</p></header>
+    <div class="shelf">
+      <div class="show" aria-hidden="true">
+        <div class="far"></div>
+        <div class="device"><i class="side a"></i><i class="side b"></i><div class="glass"></div><i class="shine"></i></div>
+        <p class="no"><b>01</b><i> / 23</i><span></span></p>
+      </div>
+      <ul><!-- tools -->
+      <li data-bg="color-mix(in oklab, #EAE6F6 72%, #fff)" data-world="clay" data-wear="Soft Clay" class="on"><div><h3>Unit Converter</h3><p>Length, weight, tola, marla &amp; more</p></div><img src="img/tools/unit-converter.webp" width="440" height="918" loading="lazy" decoding="async" alt="Unit Converter in the Soft Clay world"></li>
+      <li data-bg="color-mix(in oklab, #E4E6DC 72%, #fff)" data-world="till" data-wear="Till Roll"><div><h3>Currency Converter</h3><p>Over 160 currencies, updated daily</p></div><img src="img/tools/currency-converter.webp" width="440" height="918" loading="lazy" decoding="async" alt="Currency Converter in the Till Roll world"></li>
+      <li data-bg="color-mix(in oklab, #1B2028 72%, #fff)" data-world="chrome" data-wear="Liquid Chrome"><div><h3>Loan Calculator</h3><p>EMI, interest &amp; loan payments</p></div><img src="img/tools/loan-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Loan Calculator in the Liquid Chrome world"></li>
+      <li data-bg="color-mix(in oklab, #FFF6DF 72%, #fff)" data-world="citrus" data-wear="Citrus"><div><h3>Tip Calculator</h3><p>Calculate tips &amp; split bills</p></div><img src="img/tools/tip-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Tip Calculator in the Citrus world"></li>
+      <li data-bg="color-mix(in oklab, #4FC3F7 72%, #fff)" data-world="comic" data-wear="Comic Strip"><div><h3>Discount Calculator</h3><p>Calculate discounts &amp; final prices</p></div><img src="img/tools/discount-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Discount Calculator in the Comic Strip world"></li>
+      <li data-bg="color-mix(in oklab, #C99A66 72%, #fff)" data-world="corkboard" data-wear="Cork Board"><div><h3>Age Calculator</h3><p>Calculate age &amp; days between dates</p></div><img src="img/tools/age-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Age Calculator in the Cork Board world"></li>
+      <li data-bg="color-mix(in oklab, #DCE7F0 72%, #fff)" data-world="airmail" data-wear="Air Mail"><div><h3>Date Calculator</h3><p>Date difference &amp; business days</p></div><img src="img/tools/date-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Date Calculator in the Air Mail world"></li>
+      <li data-bg="color-mix(in oklab, #1B1D20 72%, #fff)" data-world="departures" data-wear="Departures"><div><h3>Time Calculator</h3><p>Add, subtract &amp; convert time</p></div><img src="img/tools/time-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Time Calculator in the Departures world"></li>
+      <li data-bg="color-mix(in oklab, #2A1220 72%, #fff)" data-world="gems" data-wear="Cut Gems"><div><h3>Percentage Calculator</h3><p>Calculate percentages &amp; changes</p></div><img src="img/tools/percentage-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Percentage Calculator in the Cut Gems world"></li>
+      <li data-bg="color-mix(in oklab, #23413D 72%, #fff)" data-world="typewriter" data-wear="Typewriter"><div><h3>Tax Calculator</h3><p>Income tax &amp; sales tax calculator</p></div><img src="img/tools/tax-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Tax Calculator in the Typewriter world"></li>
+      <li data-bg="color-mix(in oklab, #E7EDD3 72%, #fff)" data-world="bamboo" data-wear="Bamboo"><div><h3>BMI Calculator</h3><p>Body Mass Index &amp; health metrics</p></div><img src="img/tools/bmi-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="BMI Calculator in the Bamboo world"></li>
+      <li data-bg="color-mix(in oklab, #CDE7E4 72%, #fff)" data-world="cookies" data-wear="Cookie Jar"><div><h3>Calorie Calculator</h3><p>TDEE, BMR &amp; daily calories</p></div><img src="img/tools/calorie-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Calorie Calculator in the Cookie Jar world"></li>
+      <li data-bg="color-mix(in oklab, #3B4045 72%, #fff)" data-world="roadtrip" data-wear="Road Trip"><div><h3>Fuel Calculator</h3><p>Trip fuel cost &amp; MPG calculator</p></div><img src="img/tools/fuel-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Fuel Calculator in the Road Trip world"></li>
+      <li data-bg="color-mix(in oklab, #2D4A3F 72%, #fff)" data-world="classroom" data-wear="Classroom"><div><h3>GPA Calculator</h3><p>GPA &amp; CGPA from your grades</p></div><img src="img/tools/gpa-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="GPA Calculator in the Classroom world"></li>
+      <li data-bg="color-mix(in oklab, #2A3B32 72%, #fff)" data-world="library" data-wear="Library"><div><h3>Grade Calculator</h3><p>Weighted grades &amp; final exam score</p></div><img src="img/tools/grade-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Grade Calculator in the Library world"></li>
+      <li data-bg="color-mix(in oklab, #3BB161 72%, #fff)" data-world="bricks" data-wear="Toy Bricks"><div><h3>Mortgage Calculator</h3><p>Home loan &amp; amortization</p></div><img src="img/tools/mortgage-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Mortgage Calculator in the Toy Bricks world"></li>
+      <li data-bg="color-mix(in oklab, #E9E4D8 72%, #fff)" data-world="frontpage" data-wear="Front Page"><div><h3>Investment Calculator</h3><p>ROI &amp; compound interest</p></div><img src="img/tools/investment-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Investment Calculator in the Front Page world"></li>
+      <li data-bg="color-mix(in oklab, #EAF4DF 72%, #fff)" data-world="garden" data-wear="Garden"><div><h3>Retirement Calculator</h3><p>Retirement savings &amp; planning</p></div><img src="img/tools/retirement-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Retirement Calculator in the Garden world"></li>
+      <li data-bg="color-mix(in oklab, #1A646C 72%, #fff)" data-world="treasure" data-wear="Treasure Map"><div><h3>Savings Goal</h3><p>Monthly amount or time to reach a goal</p></div><img src="img/tools/savings-goal-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Savings Goal in the Treasure Map world"></li>
+      <li data-bg="color-mix(in oklab, #3A1F14 72%, #fff)" data-world="chocolate" data-wear="Chocolate Bar"><div><h3>Unit Price Compare</h3><p>Which pack is cheaper per kg, L or piece</p></div><img src="img/tools/unit-price-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Unit Price Compare in the Chocolate Bar world"></li>
+      <li data-bg="color-mix(in oklab, #16407A 72%, #fff)" data-world="drafting" data-wear="Drafting Table"><div><h3>Ratio &amp; Proportion</h3><p>Solve A:B = C:? and simplify ratios</p></div><img src="img/tools/ratio-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Ratio &amp; Proportion in the Drafting Table world"></li>
+      <li data-bg="color-mix(in oklab, #FFE9EF 72%, #fff)" data-world="sweets" data-wear="Sweet Shop"><div><h3>Love Calculator</h3><p>Names, FLAMES &amp; zodiac match, just for fun</p></div><img src="img/tools/love-calculator.webp" width="440" height="918" loading="lazy" decoding="async" alt="Love Calculator in the Sweet Shop world"></li>
+      <li data-bg="color-mix(in oklab, #0F5C4D 72%, #fff)" data-world="truckart" data-wear="Truck Art"><div><h3>Cash Counter</h3><p>Count notes &amp; coins, total in words</p></div><img src="img/tools/cash-counter.webp" width="440" height="918" loading="lazy" decoding="async" alt="Cash Counter in the Truck Art world"></li>
+      <!-- /tools --></ul>
+    </div>
+  </section>
+
+  <section class="explore" id="display">
+    <h2><span>Turn a number.</span> <span>The answer follows.</span></h2>
+    <p>In the app it is called Explore. Pick a number in the sum, then turn the dial.</p>
+    <div class="pocket">
+      <div class="lcd">
+        <p class="words" aria-live="polite">Five Hundred Forty Thousand</p>
+        <ul class="tape" aria-label="Past sums"><li><button type="button" data-v="100">36,500÷365 = <b>100</b></button></li><li><button type="button" data-v="10200">850×12 = <b>10,200</b></button></li></ul>
+        <p class="sum"><button type="button" aria-pressed="false" aria-label="Change 45,000">45,000</button><span>×</span><button type="button" aria-pressed="true" aria-label="Change 12">12</button></p>
+        <output class="answer">= 540,000</output>
+      </div>
+      <div class="turn">
+        <button type="button" class="less" aria-label="Less"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <div class="dial" role="slider" tabindex="0" aria-label="Dial" aria-valuemin="0" aria-valuenow="12" aria-valuetext="12"><i></i></div>
+        <button type="button" class="more" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div>
+    </div>
+    <dl class="facts"><div><dt>Made of primes</dt><dd>2⁵ × 3³ × 5⁴</dd></div><div><dt>Hex</dt><dd>83D60</dd></div><div><dt>In science</dt><dd>5.4 × 10⁵</dd></div></dl>
+    <p class="more-lines">Tap a past sum to use its answer again. Group big numbers your way: <button type="button" class="group" aria-pressed="true">540,000</button> or <button type="button" class="group" aria-pressed="false">5,40,000</button></p>
+    <p class="tip">Typed a wrong digit? On the calculator, tap inside the sum and fix just that one.</p>
+  </section>
+
+  <section class="home" id="widget">
+    <div class="home-words">
+      <h2>Your last answer, on your home screen.</h2>
+      <p>The widget sits next to your other apps with four tools: the ones you pin, then the ones you use. Hold the app icon and the same four appear.</p>
+      <div class="wear" role="group" aria-label="World the widget wears">
+        <!-- wear -->
+      <button type="button" aria-pressed="true" style="--page:#BFEAF5;--on:#0E4A63;--w-ground:#0E4A63;--w-display:#0B3B50;--w-text:#EAFBFF;--w-dim:#A5D3E0;--w-key:#1C6480;--w-ink:#FFFFFF;--w-r:20">Aquarium</button>
+        <button type="button" aria-pressed="false" style="--page:#AEEFB6;--on:#12492A;--w-ground:#EAE6F6;--w-display:#FBF9FF;--w-text:#2E2750;--w-dim:#5D5581;--w-key:#AEEFB6;--w-ink:#12492A;--w-r:20">Soft Clay</button>
+        <button type="button" aria-pressed="false" style="--page:#F6E3B8;--on:#6E0F1C;--w-ground:#6E0F1C;--w-display:#4A0812;--w-text:#FFF2DC;--w-dim:#EBC3B4;--w-key:#8F2130;--w-ink:#FFFFFF;--w-r:5">Cinema</button>
+        <button type="button" aria-pressed="false" style="--page:#FFB08A;--on:#071826;--w-ground:#071826;--w-display:#0A2133;--w-text:#F2FBFF;--w-dim:#A3C2D1;--w-key:#FFB08A;--w-ink:#3A1206;--w-r:6">Sunset Grid</button>
+        <button type="button" aria-pressed="false" style="--page:#57CFC0;--on:#5A1F36;--w-ground:#FFE9EF;--w-display:#FFF7F9;--w-text:#5A1F36;--w-dim:#8E4A64;--w-key:#FFD27A;--w-ink:#5A3200;--w-r:20">Sweet Shop</button>
+      <!-- /wear --></div>
+    </div>
+    <div class="screen">
+      <div class="widget">
+        <div class="w-display"><span>45,000×12</span><b>540,000</b></div>
+        <div class="w-keys">
+          <!-- keys -->
+      <button type="button" data-tool="currency-converter" aria-label="Open Currency Converter"><i aria-hidden="true"></i>Currency</button>
+          <button type="button" data-tool="percentage-calculator" aria-label="Open Percentage Calculator"><i aria-hidden="true"></i>Percentage</button>
+          <button type="button" data-tool="discount-calculator" aria-label="Open Discount Calculator"><i aria-hidden="true"></i>Discount</button>
+          <button type="button" data-tool="unit-converter" aria-label="Open Unit Converter"><i aria-hidden="true"></i>Unit</button>
+      <!-- /keys --></div>
+      </div>
+      <div class="held">
+        <figure><img src="img/icon.webp" width="256" height="256" loading="lazy" alt=""><figcaption>Calcavista</figcaption></figure>
+        <div class="menu">
+          <!-- held -->
+      <button type="button" data-tool="currency-converter"><i aria-hidden="true"></i>Currency</button>
+          <button type="button" data-tool="percentage-calculator"><i aria-hidden="true"></i>Percentage</button>
+          <button type="button" data-tool="discount-calculator"><i aria-hidden="true"></i>Discount</button>
+          <button type="button" data-tool="unit-converter"><i aria-hidden="true"></i>Unit</button>
+      <!-- /held --></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the camera pulls back from one calculator to all of them -->
+  <section class="wall" id="wall">
+    <div class="view">
+      <h2>70 worlds. Which one is yours?</h2>
+      <div class="cards" role="group" aria-label="All 70 worlds">
+        <!-- cards -->
+      <button type="button" aria-label="Abacus" data-line="Beads on rods, the first calculator"><img src="img/worlds/abacus.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Air Mail" data-line="Par avion, answers inside"><img src="img/worlds/airmail.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Aquarium" data-line="Sums under the sea"><img src="img/worlds/aquarium.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Northern Lights" data-line="Ice in front, green light behind"><img src="img/worlds/aurora.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Foil Balloons" data-line="Full of air, good at sums"><img src="img/worlds/balloon.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Bamboo" data-line="Grows faster than your savings"><img src="img/worlds/bamboo.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Toy Bricks" data-line="Snap the answer together"><img src="img/worlds/bricks.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Log Cabin" data-line="Logs, but not logarithms"><img src="img/worlds/cabin.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Arcade Cabinet" data-line="Insert coin, press equals"><img src="img/worlds/cabinet.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Paper Canyon" data-line="Cut in layers, deep as you like"><img src="img/worlds/canyon.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Cassette Deck" data-line="Side A: addition"><img src="img/worlds/cassette.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Cool Cats" data-line="Nine lives, ten digits"><img src="img/worlds/cats.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Chocolate Bar" data-line="Best broken into squares"><img src="img/worlds/chocolate.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Liquid Chrome" data-line="Poured, polished, precise"><img src="img/worlds/chrome.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Cinema" data-line="Now showing: the answer"><img src="img/worlds/cinema.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Circuit Board" data-line="Runs on copper and carry bits"><img src="img/worlds/circuit.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Citrus" data-line="Freshly squeezed sums"><img src="img/worlds/citrus.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Classroom" data-line="Chalk on the board, duster not included"><img src="img/worlds/classroom.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Cloud Nine" data-line="Light work, high up"><img src="img/worlds/clouds.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Cockpit" data-line="This is your captain calculating"><img src="img/worlds/cockpit.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Comic Strip" data-line="POW! Right answer"><img src="img/worlds/comic.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Cookie Jar" data-line="Take one, carry one"><img src="img/worlds/cookies.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Cork Board" data-line="Remember to carry the one"><img src="img/worlds/corkboard.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Cricket Ground" data-line="Chasing a total, as always"><img src="img/worlds/cricket.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Cube Town" data-line="Every answer is a building block"><img src="img/worlds/cubes.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Departures" data-line="Now boarding at the old airport board"><img src="img/worlds/departures.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Soft Clay" data-line="Rolled, squashed and smiling"><img src="img/worlds/clay.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Drafting Table" data-line="Measured twice, calculated once"><img src="img/worlds/drafting.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Drum Machine" data-line="Four on the floor, carry the one"><img src="img/worlds/drum.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Retro Echo" data-line="Sum sum sum sum"><img src="img/worlds/echo.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Emoji Party" data-line="Every number has a mood"><img src="img/worlds/emoji.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Front Page" data-line="Extra, extra, read all about it"><img src="img/worlds/frontpage.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Garden" data-line="Watch the numbers grow"><img src="img/worlds/garden.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Cut Gems" data-line="Flawless to the last digit"><img src="img/worlds/gems.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Coloured Glass" data-line="Best with the sun behind it"><img src="img/worlds/glass.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Hologram" data-line="Foil stickers that catch the light"><img src="img/worlds/hologram.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Honeycomb" data-line="Sweet, sticky arithmetic"><img src="img/worlds/honeycomb.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Sunset Grid" data-line="Straight on till the answer"><img src="img/worlds/horizon.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Jigsaw" data-line="It all fits together"><img src="img/worlds/jigsaw.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Kite Day" data-line="Hold on to the string"><img src="img/worlds/kites.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Library" data-line="Quiet please, counting"><img src="img/worlds/library.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Mainframe" data-line="Green phosphor behind dark glass"><img src="img/worlds/mainframe.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Marbles" data-line="Winner takes the sum"><img src="img/worlds/marbles.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Maths Book" data-line="Squared paper, ink and highlighter"><img src="img/worlds/maths.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Metro Map" data-line="Change here for the answer"><img src="img/worlds/metro.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Little Monsters" data-line="They only eat wrong answers"><img src="img/worlds/monsters.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Mosaic" data-line="Hand-laid star tiles"><img src="img/worlds/mosaic.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Neon Sign" data-line="Open late, sums all night"><img src="img/worlds/neon.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Origami" data-line="One sheet, no scissors"><img src="img/worlds/origami.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Wet Paint" data-line="Do not touch. Well, all right"><img src="img/worlds/paint.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Patchwork" data-line="Stitched from the scrap box"><img src="img/worlds/patchwork.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Grand Piano" data-line="Eighty-eight keys were too many"><img src="img/worlds/piano.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Planets" data-line="Astronomically large numbers welcome"><img src="img/worlds/planets.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Solar Pocket" data-line="The one from the desk drawer"><img src="img/worlds/pocket.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Pottery" data-line="Thrown by hand, rounded by maths"><img src="img/worlds/pottery.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Race Track" data-line="Fastest sum wins"><img src="img/worlds/racetrack.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Road Trip" data-line="Next exit: the answer"><img src="img/worlds/roadtrip.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Robot Crew" data-line="Does not compute? They do"><img src="img/worlds/robots.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Snow Day" data-line="School is shut, sums are open"><img src="img/worlds/snow.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Stone Tablet" data-line="Set in stone, unlike your budget"><img src="img/worlds/stone.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Sweet Shop" data-line="A quarter of sums, please"><img src="img/worlds/sweets.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Terrazzo" data-line="Chips off the old block"><img src="img/worlds/terrazzo.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Till Roll" data-line="Every sum printed on a receipt"><img src="img/worlds/till.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Torn Paper" data-line="Ripped, layered and stuck down"><img src="img/worlds/torn.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Treasure Map" data-line="X marks the multiplication"><img src="img/worlds/treasure.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Truck Art" data-line="Horn OK please, sums OK too"><img src="img/worlds/truckart.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Typewriter" data-line="Round keys and a sheet of paper"><img src="img/worlds/typewriter.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Watercolour" data-line="Let it run, then let it dry"><img src="img/worlds/watercolour.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Rainy Day" data-line="A good day to stay in and count"><img src="img/worlds/weather.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+        <button type="button" aria-label="Workshop" data-line="Righty tighty, lefty minus"><img src="img/worlds/workshop.webp" width="396" height="642" loading="lazy" decoding="async" alt=""></button>
+      <!-- /cards -->
+      </div>
+      <p class="which" aria-hidden="true"><b></b> <span></span></p>
+    </div>
+  </section>
+
+  <section class="nothing" id="promise">
+    <h2>Add up everything that gets in your way.</h2>
+    <!-- art clear --><figure class="art art-clear" data-art><svg viewBox="0 0 900 640" role="img" aria-label="The AC key sends a sign-up form, a full-screen ad and a pile of messages flying."><ellipse cx="450" cy="600" rx="250" ry="26" fill="#000" opacity=".22"/><g transform="translate(54 150) rotate(-14)"><g class="a-thrown" style="--t:0.8s;--x:206px;--y:128px;--r:14deg"><rect width="190" height="216" rx="20" fill="#fff"/><path d="M0 20Q0 0 20 0H170Q190 0 190 20V44H0Z" fill="#8cc8f7"/><circle cx="95" cy="84" r="24" fill="#d6cfea"/><path d="M59 128q36-34 72 0Z" fill="#d6cfea"/><rect x="24" y="140" width="142" height="20" rx="10" fill="#eae6f6"/><rect x="24" y="172" width="142" height="26" rx="13" fill="#1b69c9"/></g></g><g transform="translate(330 28) rotate(5)"><g class="a-thrown" style="--t:0.8s;--x:-10px;--y:226px;--r:-5deg"><rect width="250" height="168" rx="20" fill="#151310"/><rect x="12" y="44" width="226" height="112" rx="12" fill="#f7ddea"/><circle cx="222" cy="23" r="13" fill="#c93515"/><path d="M217 18l10 10M227 18l-10 10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M44 132V96l64-26v88l-64-26Z" fill="#c93515"/><path d="M108 70v88" stroke="#4a2340" stroke-width="10" stroke-linecap="round"/><path d="M132 92l28-14M136 114h34M132 136l28 14" stroke="#4a2340" stroke-width="8" stroke-linecap="round"/></g></g><g transform="translate(668 190) rotate(16)"><g class="a-thrown" style="--t:0.8s;--x:-170px;--y:86px;--r:-16deg"><rect width="196" height="130" rx="16" fill="#aeefb6"/><path d="M8 14L98 84L188 14" fill="none" stroke="#12492a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="182" cy="10" r="24" fill="#1b69c9"/><text x="182" y="22" font-size="34" text-anchor="middle" fill="#fff">9</text></g></g>
+    <path d="M286 384L236 340M450 352V292M614 384L664 340" pathLength="1" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".85" class="a-draw" style="--t:1s"/>
+    <rect x="262" y="440" width="376" height="156" rx="60" fill="#5b9f68"/><g class="a-press" style="--t:0.3s"><rect x="262" y="410" width="376" height="150" rx="58" fill="#aeefb6"/><path d="M322 422H578" stroke="#fff" stroke-opacity=".7" stroke-width="8" stroke-linecap="round"/><text x="450" y="516" font-size="92" text-anchor="middle" fill="#12492a" style="font-family:Clay;font-weight:900">AC</text></g></svg></figure><!-- /art -->
+    <ul>
+      <li><span>Accounts to make</span><b>0</b></li>
+      <li><span>Sums sent to us</span><b>0</b></li>
+      <li><span>Ads that fill the screen</span><b>0</b></li>
+      <li><span>Ads on the calculator</span><b>0</b></li>
+    </ul>
+    <div class="total">
+      <div>
+        <p>Calcavista is free, and ads will help keep it free. They will stay out of your way: never over the whole screen, never on the calculator.</p>
+        <p>Your history, notes and settings are saved on your phone, and you can clear the history whenever you like.</p>
+      </div>
+      <p class="zero"><span>=</span><b>0</b></p>
+    </div>
+  </section>
+
+  <section class="ask" id="questions">
+    <div class="ask-side">
+      <h2>Press a question.</h2>
+      <p>Use the keys, or 1 to 7 on your keyboard.</p>
+      <div class="pad" role="group" aria-label="Questions 1 to 7">
+        <button type="button" aria-label="Question 1">1</button>
+        <button type="button" aria-label="Question 2">2</button>
+        <button type="button" aria-label="Question 3">3</button>
+        <button type="button" aria-label="Question 4">4</button>
+        <button type="button" aria-label="Question 5">5</button>
+        <button type="button" aria-label="Question 6">6</button>
+        <button type="button" aria-label="Question 7">7</button>
+      </div>
+    </div>
+    <div class="qs">
+      <details name="ask" open><summary><i aria-hidden="true">1</i><span>What does it cost?</span></summary><div class="reply"><!-- art 0 --><svg class="pic" data-art viewBox="0 0 120 108" aria-hidden="true"><path d="M14 50L52 12H98Q106 12 106 20V66L68 104Z" pathLength="1" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="a-draw" style="--t:0s"/><circle cx="88" cy="30" r="6" fill="currentColor" class="a-pop" style="--t:0.6s"/><g class="a-pop" style="--t:0.8s"><ellipse cx="60" cy="60" rx="11" ry="16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(45 60 60)"/></g></svg><!-- /art --><p>Nothing. The calculator, all 23 tools, all 70 worlds and all 204 themes are free.</p><b aria-hidden="true">0</b></div></details>
+      <details name="ask"><summary><i aria-hidden="true">2</i><span>Will there be ads?</span></summary><div class="reply"><!-- art 1 --><svg class="pic" data-art viewBox="0 0 120 108" aria-hidden="true"><circle cx="60" cy="58" r="44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="a-draw"/><path d="M60 58V30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="a-spin" style="--t:0.4s;transform-origin:60px 58px;--turn:720deg"/><path d="M60 58L78 68" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="a-spin" style="--t:0.4s;transform-origin:60px 58px;--turn:60deg"/></svg><!-- /art --><p>Yes, later on, to keep the app free. They will never cover the whole screen, and there will be none on the calculator itself.</p><b aria-hidden="true">Later</b></div></details>
+      <details name="ask"><summary><i aria-hidden="true">3</i><span>Does it work without internet?</span></summary><div class="reply"><!-- art 2 --><svg class="pic" data-art viewBox="0 0 120 108" aria-hidden="true"><path d="M12 42Q60 2 108 42" pathLength="1" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="a-draw" style="--t:0s"/><path d="M30 62Q60 38 90 62" pathLength="1" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="a-draw" style="--t:0.2s"/><circle cx="60" cy="86" r="7" fill="currentColor" class="a-pop" style="--t:0.4s"/><path d="M22 96L98 16" pathLength="1" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="a-draw" style="--t:0.8s"/></svg><!-- /art --><p>Yes. The currency converter needs internet to fetch new rates, and without it uses the last ones it fetched.</p><b aria-hidden="true">Offline</b></div></details>
+      <details name="ask"><summary><i aria-hidden="true">4</i><span>What is a world, and what is a theme?</span></summary><div class="reply"><!-- art 3 --><svg class="pic" data-art viewBox="0 0 120 108" aria-hidden="true"><rect x="10" y="14" width="44" height="80" rx="10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 28H44M22 50h.1M32 50h.1M42 50h.1M22 64h.1M32 64h.1M42 64h.1M22 78h.1M32 78h.1M42 78h.1" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="24" r="10" fill="currentColor" class="a-pop" style="--t:0.2s"/><circle cx="98" cy="42" r="10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="a-pop" style="--t:0.4s"/><circle cx="76" cy="60" r="10" fill="currentColor" class="a-pop" style="--t:0.5s"/><circle cx="98" cy="78" r="10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="a-pop" style="--t:0.7s"/></svg><!-- /art --><p>A world is what the calculator is made of: its lettering, background, display and keys. A theme is its colours. Any theme works in any world.</p><b aria-hidden="true">70×204</b></div></details>
+      <details name="ask"><summary><i aria-hidden="true">5</i><span>Does it do 2 <span class="sign">+</span> 3 <span class="sign">×</span> 4 the right way?</span></summary><div class="reply"><!-- art 4 --><svg class="pic" data-art viewBox="0 0 120 108" aria-hidden="true"><circle cx="14" cy="34" r="7" fill="currentColor" class="a-pop" style="--t:0s"/><circle cx="14" cy="58" r="7" fill="currentColor" class="a-pop" style="--t:0.1s"/><path d="M34 46h16M42 38v16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68" cy="22" r="5.5" fill="currentColor" class="a-pop" style="--t:0.3s"/><circle cx="83" cy="22" r="5.5" fill="currentColor" class="a-pop" style="--t:0.4s"/><circle cx="98" cy="22" r="5.5" fill="currentColor" class="a-pop" style="--t:0.4s"/><circle cx="113" cy="22" r="5.5" fill="currentColor" class="a-pop" style="--t:0.5s"/><circle cx="68" cy="46" r="5.5" fill="currentColor" class="a-pop" style="--t:0.6s"/><circle cx="83" cy="46" r="5.5" fill="currentColor" class="a-pop" style="--t:0.6s"/><circle cx="98" cy="46" r="5.5" fill="currentColor" class="a-pop" style="--t:0.7s"/><circle cx="113" cy="46" r="5.5" fill="currentColor" class="a-pop" style="--t:0.7s"/><circle cx="68" cy="70" r="5.5" fill="currentColor" class="a-pop" style="--t:0.8s"/><circle cx="83" cy="70" r="5.5" fill="currentColor" class="a-pop" style="--t:0.9s"/><circle cx="98" cy="70" r="5.5" fill="currentColor" class="a-pop" style="--t:0.9s"/><circle cx="113" cy="70" r="5.5" fill="currentColor" class="a-pop" style="--t:1s"/></svg><!-- /art --><p>Yes, it gives 14, because × goes before +. And 0.1 + 0.2 is exactly 0.3. <a href="blog/why-calculators-give-different-answers/">Why calculators disagree</a></p><b aria-hidden="true">= 14</b></div></details>
+      <details name="ask"><summary><i aria-hidden="true">6</i><span>Where are my sums kept?</span></summary><div class="reply"><!-- art 5 --><svg class="pic" data-art viewBox="0 0 120 108" aria-hidden="true"><rect x="30" y="6" width="60" height="96" rx="12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 92H68" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="46" width="32" height="26" rx="5" fill="currentColor"/><path d="M51 46V38a9 9 0 0 1 18 0V46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="a-slide" style="--t:0.4s;--x:0px;--y:-12px"/></svg><!-- /art --><p>On your phone. There is no account, and we never receive your sums or your history. <a href="privacy/">More on privacy</a></p><b aria-hidden="true">Phone</b></div></details>
+      <details name="ask"><summary><i aria-hidden="true">7</i><span>Which phones does it run on?</span></summary><div class="reply"><!-- art 6 --><svg class="pic" data-art viewBox="0 0 120 108" aria-hidden="true"><path d="M60 20H100Q108 20 108 28V84Q108 92 100 92H60" pathLength="1" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="a-draw" style="--t:0.3s"/><rect x="12" y="34" width="40" height="66" rx="9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="a-draw"/><path d="M28 90h8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="a-pop" style="--t:0.9s"><text x="80" y="68" font-size="32" text-anchor="middle" fill="currentColor">7+</text></g></svg><!-- /art --><p>Android phones and tablets with Android 7 or newer.</p><b aria-hidden="true">7+</b></div></details>
+    </div>
+  </section>
+
+  <section class="end" id="get">
+    <div class="end-view">
+      <h2 class="end-word"><span>Coming to</span> <span>Google Play</span></h2>
+      <div class="fan" role="group" aria-label="Six of the worlds">
+        <!-- crew -->
+      <button type="button" style="--i:0" aria-pressed="false" data-id="chrome" data-name="Liquid Chrome" data-line="Poured, polished, precise" aria-label="Liquid Chrome"><img src="img/line/chrome.webp" loading="lazy" alt=""></button>
+        <button type="button" style="--i:1" aria-pressed="false" data-id="truckart" data-name="Truck Art" data-line="Horn OK please, sums OK too" aria-label="Truck Art"><img src="img/line/truckart.webp" loading="lazy" alt=""></button>
+        <button type="button" style="--i:2" aria-pressed="false" data-id="typewriter" data-name="Typewriter" data-line="Round keys and a sheet of paper" aria-label="Typewriter"><img src="img/line/typewriter.webp" loading="lazy" alt=""></button>
+        <button type="button" style="--i:3" aria-pressed="false" data-id="clay" data-name="Soft Clay" data-line="Rolled, squashed and smiling" aria-label="Soft Clay"><img src="img/line/clay.webp" loading="lazy" alt=""></button>
+        <button type="button" style="--i:4" aria-pressed="false" data-id="gems" data-name="Cut Gems" data-line="Flawless to the last digit" aria-label="Cut Gems"><img src="img/line/gems.webp" loading="lazy" alt=""></button>
+        <button type="button" style="--i:5" aria-pressed="false" data-id="chocolate" data-name="Chocolate Bar" data-line="Best broken into squares" aria-label="Chocolate Bar"><img src="img/line/chocolate.webp" loading="lazy" alt=""></button>
+      <!-- /crew -->
+      </div>
+      <p class="end-say" aria-live="polite">Free, for Android phones and tablets. Tap a calculator.</p>
+    </div>
+  </section>
+  <dialog class="opened" aria-label="Open in the app"><form method="dialog"><button aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><img width="440" height="918" alt=""><p></p></dialog>
+</main>
+<footer class="foot">
+  <div class="foot-top">
+    <nav aria-label="Look around"><h3>Look around</h3><a href="#worlds">Worlds</a><a href="#scientific">Scientific</a><a href="#tools">23 tools</a><a href="#wall">All 70 worlds</a></nav>
+    <nav aria-label="Try it"><h3>Try it</h3><a href="#display">Turn a number</a><a href="#widget">The widget</a><a href="#questions">Questions</a><a href="#get">Google Play</a></nav>
+    <nav aria-label="Good to know"><h3>Good to know</h3><a href="guide/">Guide</a><a href="blog/">Blog</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="security/">Security</a></nav>
+    <nav aria-label="Made by"><h3>Made by</h3><a href="https://avernexstudio-apps.github.io/Avernex-Studio/">Avernex Studio</a></nav>
+    <a class="again" href="#main"><b aria-hidden="true">AC</b><span>Back to the top</span></a>
+  </div>
+  <div class="foot-name">CALCAVISTA</div>
+  <p class="foot-end">© 2026 Avernex Studio. Google Play is a trademark of Google LLC.</p>
+</footer>
+</body>
+</html>
