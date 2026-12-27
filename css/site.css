@@ -494,7 +494,7 @@ html:not(.pile-on) .tile__hint{display:none}
 .foot__up{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--fg)!important}
 .foot__up span{transition:transform .4s var(--ease)}
 .foot__up:hover{border-color:var(--fg)}.foot__up:hover span{transform:translateY(-3px)}
-.foot__cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.foot__cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:24px}
 .foot__cols h2{font:500 .72rem/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--fg);margin:0 0 16px}
 .foot__cols ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .foot__cols a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:color .3s,background-size .4s var(--ease)}
