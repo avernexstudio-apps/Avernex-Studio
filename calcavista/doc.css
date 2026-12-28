@@ -124,3 +124,5 @@
   .short, .try { padding-inline: 18px; } .tbl :is(th, td) { padding: 11px 14px; } .nw { white-space: nowrap; } .wide tr { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); } .wide thead tr { border: 0; } .wide tr > * { border: 0; } .wide tr > :nth-child(2) { text-align: right; } .wide tr > :nth-child(n+3) { padding-top: 0; font-size: .9em; } .wide tr > :last-child { text-align: right; } .steps { gap: 10px; } .steps div { padding: 16px 14px; } .steps b { font-size: 16px; } .shot { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 26px 20px; } .shot img { width: min(100%, 250px); margin: 0 auto; }
 }
 @media print { .try, .shot, .calc3d, .plays, .doc-app { display: none; } }
+/* on an article's coloured bar the red = key would fade, so all four keys share one colour */
+.article .brand svg { --mark: currentColor; }

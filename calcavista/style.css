@@ -24,7 +24,7 @@ a { color: inherit; }
 .small .bar { width: min(100%, var(--small)); margin-right: 0; }
 .bar::after { content: ''; position: absolute; left: 20px; right: 20px; bottom: 5px; height: 2px; border-radius: 2px; background: currentColor; opacity: .75; transform: scaleX(var(--p, 0)); transform-origin: 0 50%; pointer-events: none; }
 .brand { flex: none; margin-right: auto; display: inline-flex; align-items: center; gap: 11px; min-height: 44px; text-decoration: none; font: 750 19px/1 Anybody, sans-serif; font-stretch: 110%; letter-spacing: -.01em; }
-.brand svg { width: 26px; height: 30px; --ground: var(--ink); transition: rotate .5s cubic-bezier(.3,1.6,.5,1); }
+.brand svg { width: 30px; height: 30px; --ground: var(--ink); transition: rotate .5s cubic-bezier(.3,1.6,.5,1); }
 .brand span { overflow: clip; overflow-clip-margin: 3px; white-space: nowrap; }
 /* the name of the part you are in */
 .where { position: relative; flex: none; width: 0; height: 26px; overflow: hidden; opacity: 0; font-weight: 600; font-size: 15.5px; line-height: 26px; white-space: nowrap; transition: width .5s cubic-bezier(.3,1.15,.4,1), opacity .25s; }
