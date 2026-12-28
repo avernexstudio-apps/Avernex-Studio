@@ -126,3 +126,22 @@
 @media print { .try, .shot, .calc3d, .plays, .doc-app { display: none; } }
 /* on an article's coloured bar the red = key would fade, so all four keys share one colour */
 .article .brand svg { --mark: currentColor; }
+/* a tool's article opens with its drawing, straight on the page's colour */
+.article .doc-hero .art { width: min(100%, 1000px); margin: clamp(6px, 1.6svh, 24px) 0 0; } .article .doc-hero .art svg { max-height: max(330px, 51svh); }
+.doc-text section:focus { outline: 0; }
+/* phones: the contents, small at the bottom, opening upwards */
+.toc-float { display: none; }
+@media (max-width: 899.98px) {
+  .toc-float { --ease: cubic-bezier(.22,1,.36,1); position: fixed; z-index: 40; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); width: min(280px, 100vw - 24px); display: block; overflow: hidden; border-radius: 22px; background: var(--ink); color: var(--ground); box-shadow: 0 10px 30px #0006, inset 0 0 0 1px #ffffff1f; translate: -50% calc(100% + 40px); transition: translate .5s var(--ease), width .45s var(--ease); }
+  .toc-float.on { translate: -50% 0; } .toc-float.open { width: min(480px, 100vw - 24px); }
+  .toc-float button { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 0 18px 0 11px; border: 0; background: none; color: inherit; font: 650 16.5px/1.2 "Instrument Sans", sans-serif; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .toc-float button span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .toc-float button::before { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--e); transform: scaleX(var(--read, 0)); transform-origin: left; transition: transform .4s var(--ease); }
+  .toc-float em { flex: none; width: 10px; height: 10px; margin-top: 5px; border: solid currentColor; border-width: 3px 0 0 3px; rotate: 45deg; transition: rotate .45s var(--ease), margin .45s var(--ease); } .toc-float.open em { rotate: 225deg; margin-top: -5px; }
+  .toc-float i { flex: none; display: grid; place-items: center; width: 40px; height: 36px; padding-bottom: 4px; border-radius: 11px; background: var(--k); color: var(--ki); font: 900 17px/1 Clay, sans-serif; box-shadow: inset 0 -4px 0 color-mix(in srgb, var(--k) 72%, #000), 0 0 0 1px #ffffff26; }
+  .toc-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .45s var(--ease), opacity .3s; } .open .toc-fold { grid-template-rows: 1fr; opacity: 1; } .toc-fold > div { min-height: 0; overflow: hidden; }
+  .toc-fold b { display: block; padding: 18px 18px 8px; font: 750 20px/1.2 Anybody, sans-serif; } .toc-fold nav { position: relative; max-height: min(56svh, 460px); overflow-y: auto; overscroll-behavior: contain; padding: 0 11px 26px; mask: linear-gradient(#000 calc(100% - 30px), #0000); }
+  .toc-fold a { display: flex; align-items: center; gap: 12px; min-height: 50px; padding-right: 8px; border-radius: 13px; color: inherit; font-weight: 550; line-height: 1.2; text-decoration: none; } .toc-fold a[aria-current] { font-weight: 750; } .toc-fold a[aria-current] i { background: var(--e); color: var(--ei); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--e) 72%, #000), 0 0 0 1px #ffffff26; }
+}
+@media (prefers-reduced-motion: reduce) { .toc-float, .toc-float * { transition: none !important; } }
+@media print { .toc-float { display: none; } }
