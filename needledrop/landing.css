@@ -40,10 +40,6 @@ h1 { font: 400 clamp(30px, 2.7vw, 46px)/1.15 Shrikhand, serif; }
   h1 { font-size: min(6.5vw, 46px); } .words p { font-size: 18px; margin: 6px 0 14px; }
   .dim { background: linear-gradient(transparent, color-mix(in srgb, var(--ground) 97%, transparent) 27% 74%, transparent); }
 }
-/* a new look opens as a circle from the switch */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: opens .75s cubic-bezier(.5,.05,.2,1) both; }
-@keyframes opens { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(var(--far) at var(--x) var(--y)); } }
 
 /* preloader */
 .loader { display: none; }
@@ -58,7 +54,7 @@ h1 { font: 400 clamp(30px, 2.7vw, 46px)/1.15 Shrikhand, serif; }
 .mark .dot { fill: #f0883e; }
 
 /* finished and still: Reduce motion, or no script */
-@media (prefers-reduced-motion: reduce) { .hero { height: 100svh; min-height: 560px; } .hold { display: none; } ::view-transition-new(root) { animation: none; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hero { height: 100svh; min-height: 560px; } .hold { display: none; } * { transition: none !important; } }
 html:not(.js) .hero { height: 100svh; min-height: 560px; } html:not(.js) .tools > button:not(.menub) { display: none; }
 
 /* ---------- the world gets out: one pinned scene a world ---------- */
@@ -160,7 +156,7 @@ html:not(.js) .out { padding: 60px clamp(20px, 5vw, 80px); } html:not(.js) .worl
 .homes:not(.live) .tabs { position: static; display: grid; gap: 6px; padding: 110px 0 0 5vw; } .homes:not(.live) .say { display: none; }
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .hands { height: auto; grid-template-columns: minmax(0, 1fr); padding: 48px 0 20px; } .talk { padding-right: 24px; } .deck { height: auto; width: 116vw; margin: 10px 0 0 -6vw; }
-  .homes h2 { right: 24px; } .floor { left: 12px; right: 12px; top: 130px; height: 30svh; bottom: auto; } .mobile { height: 42svh; top: auto; bottom: 130px; right: 50%; translate: 50% 0; } .say { bottom: 78px; right: 24px; } .tabs { right: 0; overflow-x: auto; }
+  @media (max-aspect-ratio: 1/1) { .homes h2 { right: 24px; } .floor { left: 12px; right: 12px; top: 130px; height: 30svh; bottom: auto; } .mobile { height: 42svh; top: auto; bottom: 130px; right: 50%; translate: 50% 0; } .say { bottom: 78px; right: 24px; } .tabs { right: 0; overflow-x: auto; } }
 }
 @media (prefers-reduced-motion: reduce) { .go::after { animation: none; } .homes, .mobile img, .set, .cov *, .sleeves button { transition: none !important; } .ringed i { animation: none; } }
 .swim { transform-origin: 50% 53.5%; }
@@ -176,7 +172,12 @@ html:not(.js) .out { padding: 60px clamp(20px, 5vw, 80px); } html:not(.js) .worl
   :is(.out-on, .out-still) .world[data-w=newspaper] .tell { left: 24px; right: 24px; width: auto; top: calc(var(--under) + 14px); } :is(.out-on, .out-still) .world[data-w=newspaper] .bits { left: 24px; right: auto; top: auto; } .world[data-w=newspaper] .tell p { font-size: 18px; } .out[data-w=newspaper] h2 { opacity: 0; } .mast { top: 74px; font-size: min(13vw, 66px); } .story, .notes, .strip { display: none; }
 }
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
-  .homes h2 { top: 78px; left: 20px; right: 20px; font-size: clamp(29px, 5vw, 48px); } .floor { top: 160px; height: 26svh; } .mobile { height: calc(max(100svh, 640px) - 26svh - 304px); bottom: 132px; } .say { left: 20px; right: 20px; bottom: 68px; min-height: 56px; line-height: 1.3; } .tabs { left: 6px; bottom: 14px; scrollbar-width: none; }
+  @media (max-aspect-ratio: 1/1) { .homes h2 { top: 78px; left: 20px; right: 20px; font-size: clamp(29px, 5vw, 48px); } .floor { top: 160px; height: 26svh; } .mobile { height: calc(max(100svh, 640px) - 26svh - 304px); bottom: 132px; } .say { left: 20px; right: 20px; bottom: 68px; min-height: 56px; line-height: 1.3; } .tabs { left: 6px; bottom: 14px; scrollbar-width: none; } }
   .sleeves button { width: calc((100vw - 80px) / 3); max-width: 180px; margin-right: 14px; }
 }
 @media (max-width: 640px) { .set :is(.line2, .head, .st, .month b, .month span, .tile span, .tile > b, .chart em, .box > b) { visibility: hidden; } .set :is(.low, .chart) > b { visibility: visible; } }
+@media (max-width: 450px) { .topbar .brand span { display: none; } } /* the menu button needs the room */
+@media (max-width: 345px) { .homes h2 { font-size: 25px; } }
+/* a phone held sideways: the wide arrangement, in the height there is */
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) { .hall { height: max(100svh, 340px); } .homes.ride { height: calc(max(100svh, 340px) + 9 * 85svh); } .homes h2 { top: 12px; font-size: 30px; } .floor { top: 62px; bottom: 96px; } .say { bottom: 54px; font-size: 16px; } .say b { font-size: 24px; } .tabs { bottom: 6px; right: calc(40svh + 6vw); overflow-x: auto; scrollbar-width: none; } }
+.go::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); aspect-ratio: 1; translate: -50% -50%; } /* a full thumb target on phones */

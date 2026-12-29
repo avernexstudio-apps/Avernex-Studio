@@ -138,7 +138,7 @@
       put('<svg style="' + px({ left: -170 * u - 700 * u, top: y - 20 * u, width: 1740 * u, height: 400 * u }) + '" viewBox="-700 -20 1740 400"><path class="pen" pathLength="1" d="' + PEN + '"/><path class="tick l" d="' + TICKS[0] + '"/><path class="tick r" d="' + TICKS[1] + '"/><path class="nib" d="M0 0L-4.5 -14L-3.5 -24H3.5L4.5 -14ZM0 -3V-13"/></svg>'); phone();
     }
     if (w === 'seashore') {
-      u = Math.max(W, H) / 1888; put(pic('sand', -W / 2, 0, W, Math.max(H, 1100 * u))); y = (tall ? 200 : 236) * S - 330 * u;
+      u = Math.max(W, H) / 1888; put(pic('sand', -W * .51, 0, W * 1.02, Math.max(H, 1100 * u))); y = (tall ? 200 : 236) * S; u = Math.max(u, (y + 56 * S) / 330); y -= 330 * u; // the sea reaches past the top edge, also when a wave runs up
       put(pic('sea', -970 * u, y + 50 * S, 1940 * u, 480 * u, 'wet') + pic('sea', -970 * u, y, 1940 * u, 480 * u, 'water')); // wet: how far the last wave came, dark sand that dries
       put(SHELLS.map(function (s) { return pic('shell' + s[3], s[0] * (tall ? .6 : 1) * S, s[1] * S, s[2] * (tall ? .6 : 1) * S, 0, 'shell').replace('height:0px', 'height:auto'); }).join('')); phone();
     }

@@ -26,9 +26,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .brand circle { fill: var(--needle, var(--dot)); stroke: none; }
 /* the switch is a little deck: the record sits on the light or the dark side */
 .theme-toggle { width: 68px; height: 44px; padding: 5px 0; border: 0; background: none; }
-.theme-toggle span { display: block; position: relative; height: 34px; border-radius: 17px; border: 2px solid currentColor; }
-.theme-toggle span::before { content: ''; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle, var(--ground) 0 2px, currentColor 2.5px 6px, transparent 6.5px 8px, currentColor 8.5px); transition: translate .35s cubic-bezier(.3,1.4,.5,1); }
-.theme-toggle[aria-pressed=true] span::before { translate: 34px 0; }
+.theme-toggle span { display: block; position: relative; height: 34px; border-radius: 17px; overflow: hidden; background: radial-gradient(26px 13px at 50px 36px, #4e8c6b 97%, #0000), radial-gradient(30px 13px at 18px 38px, #8dbb93 97%, #0000), radial-gradient(5px 4px at 48px 13px, #fff 90%, #0000), radial-gradient(7px 4px at 54px 14px, #fff 90%, #0000), linear-gradient(#86c3ce, #fbe0ab); box-shadow: inset 0 0 0 1.5px #1a11084d; }
+/* the switch is a small landscape: the sun is a record, the night brings the moon, stars and dark hills */
+.theme-toggle span::after { content: ''; position: absolute; inset: 0; border-radius: 17px; opacity: 0; transition: opacity .45s; background: radial-gradient(26px 13px at 50px 36px, #10213a 97%, #0000), radial-gradient(30px 13px at 18px 38px, #1d3654 97%, #0000), radial-gradient(circle at 12px 10px, #fff3dc 1.1px, #0000 1.6px), radial-gradient(circle at 24px 17px, #fff3dc .8px, #0000 1.3px), radial-gradient(circle at 31px 7px, #fff3dc 1px, #0000 1.5px), linear-gradient(#0b1530, #35567a); box-shadow: inset 0 0 0 1.5px #fff3dc59; }
+.theme-toggle[aria-pressed=true] span::after { opacity: 1; }
+.theme-toggle span::before { content: ''; position: absolute; z-index: 1; left: 5px; top: 5px; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle, #8a2f10 0 1.4px, #ffe2a6 1.9px 5px, #0000 5.5px 7.500px, #b8431a 8px 8.500px, #0000 9px), #e8622a; box-shadow: 0 0 0 4px #fff3c966; transition: translate .5s cubic-bezier(.3,1.3,.5,1), rotate .5s; }
+.theme-toggle[aria-pressed=true] span::before { background: radial-gradient(circle at 8px 15px, #dcc998 3px, #0000 3.5px), radial-gradient(circle at 16px 8px, #dcc998 2.2px, #0000 2.7px), radial-gradient(circle at 17px 17px, #dcc998 1.6px, #0000 2.1px), #fbefd2; box-shadow: 0 0 0 4px #fff3dc26; }
+.theme-toggle[aria-pressed=true] span::before { translate: 34px 0; rotate: 360deg; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 25px; background: var(--btn); color: var(--on-btn); font-weight: 600; font-size: 18px; line-height: 1; white-space: nowrap; text-decoration: none; transition: translate .15s; }
 .btn svg { width: 19px; fill: currentColor; }
@@ -41,4 +45,17 @@ a.btn:active { translate: 0 1px; }
 .menub { display: none; width: 44px; height: 44px; padding: 10px; border: 0; background: none; } .menub svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
 .menu { inset: 76px 12px auto auto; margin: 0; border: 0; border-radius: 22px; padding: 12px 10px; min-width: 210px; color: var(--ink); background: light-dark(#fffaf0, #262a38); box-shadow: 0 14px 44px #0006; opacity: 0; translate: 0 -10px; transition: opacity .2s, translate .25s cubic-bezier(.2,1,.3,1), display .25s allow-discrete, overlay .25s allow-discrete; } .menu:popover-open { display: grid; opacity: 1; translate: 0 0; } @starting-style { .menu:popover-open { opacity: 0; translate: 0 -10px; } } .menu a { min-height: 50px; padding: 0 16px; font-size: 20px; } .menu [aria-current] { color: light-dark(#a5320e, #f0883e); }
 @media (max-width: 900px) { .links { display: none; } .menub { display: block; } }
-@media (prefers-reduced-motion: reduce) { .menu, .links a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .menu, .links a, .theme-toggle span::before, .theme-toggle span::after { transition: none; } }
+@media (max-width: 345px) { .brand span { display: none; } }
+
+/* light and dark (look.js): the record rolls across, the new look stays behind it */
+.roll8 { position: fixed; z-index: 99; left: 50%; top: 50%; width: var(--D); height: var(--D); margin: calc(var(--D) / -2) 0 0 calc(var(--D) / -2); border-radius: 50%; pointer-events: none; view-transition-name: roll-disc; background: conic-gradient(from 28deg, #fff0 0 7%, #ffffff3d 12.5%, #fff0 18% 50%, #ffffff2e 62.5%, #fff0 71%), radial-gradient(circle, #0000 69.200%, #2c2c33 69.500% 70%, #0000 70.300%), repeating-radial-gradient(circle, #0b0b0d 0 2px, #1c1c21 2.600px 4.400px); box-shadow: 0 0 0 2px #34343c, 0 0 60px 10px #000a; }
+.roll8 svg { position: absolute; inset: 29%; width: 42%; height: 42%; border-radius: 50%; view-transition-name: roll-label; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; } ::view-transition-new(roll-disc) { animation: none; } ::view-transition-new(roll-label) { animation: turn8 1.25s cubic-bezier(.42,.02,.38,1) both; }
+::view-transition-group(*) { animation-duration: 1.25s; animation-timing-function: cubic-bezier(.42,.02,.38,1); animation-fill-mode: both; }
+::view-transition-new(root) { animation: seen8 1.25s cubic-bezier(.42,.02,.38,1) both; } [data-roll=left]::view-transition-new(root) { animation-name: seen9; }
+::view-transition-group(roll-disc) { animation-name: roll8; } ::view-transition-group(roll-label) { animation-name: roll8; } [data-roll=left]::view-transition-group(roll-disc), [data-roll=left]::view-transition-group(roll-label), [data-roll=left]::view-transition-new(roll-label) { animation-direction: reverse; animation-timing-function: cubic-bezier(.62,0,.58,.98); }
+@keyframes roll8 { from { translate: calc(-50vw - var(--D) / 2) 0; } to { translate: calc(50vw + var(--D) / 2) 0; } }
+@keyframes turn8 { from { rotate: calc(var(--turn) * -1); } to { rotate: var(--turn); } }
+@keyframes seen8 { from { clip-path: inset(0 calc(100% + var(--D) / 2) 0 0); } to { clip-path: inset(0 calc(var(--D) / -2) 0 0); } }
+@keyframes seen9 { from { clip-path: inset(0 0 0 calc(100% + var(--D) / 2)); } to { clip-path: inset(0 0 0 calc(var(--D) / -2)); } }

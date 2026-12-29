@@ -43,13 +43,13 @@
   /* ---- keys: two pendulums, pushed by the scroll, a touch or a click ---- */
   (function () {
     var hooks = all('.hook8'), line = q('.keyline'), K = all('.hook8 img').map(function (el, i) { return { el: el, a: 0, v: 0, k: 62 - i * 9 }; }), near = false, going = false, last, sy = scrollY;
-    function pick(b) { if (b.getAttribute('aria-pressed') === 'true') return; hooks.forEach(function (h) { h.setAttribute('aria-pressed', h === b); }); q('h3', line).textContent = b.dataset.h; q('p', line).textContent = b.dataset.t; line.classList.remove('new8'); void line.offsetWidth; line.classList.add('new8'); }
+    function pick(b) { if (b.getAttribute('aria-pressed') === 'true') return; hooks.forEach(function (h) { h.setAttribute('aria-pressed', h === b); }); all('.kart svg').forEach(function (s, i) { s.classList.toggle('on', hooks[i] === b); }); q('h3', line).textContent = b.dataset.h; q('p', line).textContent = b.dataset.t; line.classList.remove('new8'); void line.offsetWidth; line.classList.add('new8'); }
     var push = function (i, v) { if (!still && K[i]) { K[i].v += v; wake(); } };
     hooks.forEach(function (b, i) { b.addEventListener('click', function () { pick(b); push(i, 130); }); b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') push(i, clamp(e.movementX * 9, -90, 90)); }); });
     addEventListener('scroll', function () { var d = clamp(scrollY - sy, -60, 60); sy = scrollY; if (near) { push(0, d * .55); push(1, -d * .5); } }, { passive: true });
     function frame(now) { var dt = Math.min(.03, (now - last) / 1000), alive = false; last = now; K.forEach(function (p) { p.v += (-p.k * p.a - 1.5 * p.v) * dt; p.v = clamp(p.v, -170, 170); p.a += p.v * dt; if (Math.abs(p.a) + Math.abs(p.v) > .06) alive = true; p.el.style.setProperty('--a', p.a.toFixed(2) + 'deg'); }); going = alive && near; if (going) requestAnimationFrame(frame); }
     function wake() { if (!going && near) { going = true; last = performance.now(); requestAnimationFrame(frame); } }
-    watch(q('.rack8'), function (v) { near = v; });
+    watch(q('.rack8'), function (v) { near = v; }); ['.keys8', '.end8'].forEach(function (s) { var e = q(s); watch(e, function (v) { e.classList.toggle('far8', !v); }); }); // the drawings rest off screen
   })();
 
   /* ---- the record slides out of the sleeve and turns with the scroll ---- */

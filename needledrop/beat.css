@@ -9,3 +9,5 @@
 html:not(.js) .beatgo, html:not(.js) .track8 { display: none; } html:not(.js) .pane span { white-space: normal; height: auto; opacity: 1; } html:not(.js) .pane, html:not(.js) .pane.wide { flex-grow: 1; }
 @media (max-width: 800px) { .beat { height: auto; } .beathead { display: block; } .beatgo { margin-top: 16px; } .beat h2 { white-space: normal; } .panes { flex-direction: column; height: 130svh; } .pane span { white-space: normal; height: auto; } }
 @media (max-width: 800px) { .pane button { padding-bottom: 16px; } .pane.wide span { height: auto; } }
+@media (max-width: 1100px) { .beathead { flex-wrap: wrap; gap: 10px 24px; } .beathead p { order: 3; flex: 1 0 100%; max-width: none; } .pane b { font-size: min(20px, 2vw); } .pane button { padding: 0 10px 14px; } .pane.wide button { padding: 0 20px 16px; } .pane.wide span { white-space: normal; height: auto; } }
+@media (max-width: 800px) { .beathead p { margin-top: 10px; } .pane b { font-size: 24px; } .pane button { padding: 0 20px 14px; } .pane canvas { top: 50%; translate: -50% -50%; } }

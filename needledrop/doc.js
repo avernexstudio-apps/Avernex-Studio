@@ -2,7 +2,7 @@
 (function () {
   var root = document.documentElement, q = function (s, r) { return (r || document).querySelector(s); }, all = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); }, still = matchMedia('(prefers-reduced-motion: reduce)').matches, dk = matchMedia('(prefers-color-scheme: dark)');
   var isDark = function () { return root.dataset.theme ? root.dataset.theme === 'dark' : dk.matches; }, tog = q('.theme-toggle'), paint = function () { tog.setAttribute('aria-pressed', isDark()); };
-  paint(); dk.addEventListener('change', paint); tog.addEventListener('click', function () { var set = function () { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('needledrop-theme', root.dataset.theme); } catch (e) { } paint(); }; document.startViewTransition && !still ? document.startViewTransition(set) : set(); });
+  paint(); dk.addEventListener('change', paint); tog.addEventListener('click', function () { var set = function () { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('needledrop-theme', root.dataset.theme); } catch (e) { } paint(); }; if (!root.dataset.roll) roll(set, !isDark()); });
 
   var bar = q('.topbar'), hero = q('.hero9'), last = scrollY, secs = all('.text9 section[id], .how9'), byId = {}, toc = q('.toc9'); all('.toc9 a').forEach(function (a) { byId[a.hash.slice(1)] = a; });
   var small = matchMedia('(max-width: 900px)'), fold = function () { if (toc) toc.open = !small.matches; }; fold(); small.addEventListener('change', fold); if (toc) toc.addEventListener('click', function (e) { if (!small.matches && e.target.closest('summary')) e.preventDefault(); if (small.matches && e.target.closest('a')) toc.open = false; });

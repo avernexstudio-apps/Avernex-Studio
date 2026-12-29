@@ -50,15 +50,12 @@
   toggle.addEventListener('click', function () {
     if (busy) return;
     busy = true;
-    var b = toggle.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
     var set = function () { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('needledrop-theme', root.dataset.theme); } catch (e) {} paint(); };
     if (still || !document.startViewTransition) { set(); busy = false; return; }
-    // the other look's screens are fetched first, so the circle opens on a full wall
+    // the other look's screens are fetched first, so the record leaves a full wall behind it
     var was = isDark, load = WORLDS.map(function (w) { var i = new Image(); i.src = 'img/wall/' + (ONLY[w] || (was() ? 'light' : 'dark')) + '/' + w + '.webp'; return i.decode().catch(function () {}); });
     Promise.race([Promise.all(load), new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
-      root.style.setProperty('--x', x + 'px'); root.style.setProperty('--y', y + 'px');
-      root.style.setProperty('--far', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px');
-      return document.startViewTransition(set).finished;
+      return roll(set, !isDark());
     }).catch(function () {}).then(function () { busy = false; });
   });
   light.addEventListener('change', paint);
