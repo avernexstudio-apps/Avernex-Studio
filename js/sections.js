@@ -306,7 +306,7 @@
   if (!hero || !text) return;
   var NS = 'http://www.w3.org/2000/svg', cur;
   var COL = { cyclebloom: '#e45170', glowline: '#1e99a6', daywell: '#2e9e8f', paperloom: '#c73b29', calcavista: '#fd9e00', scanora: '#3df2fe',
-    passwordvault: '#0c756d', textkit: '#f5a319', stencora: '#d8654e', colorslab: '#ec5aa0', cheatsheethub: '#e4a03e', tagloom: '#fe8b4c',
+    passwordvault: '#0c756d', textkit: '#f5a319', stencora: '#d8654e', colorslab: '#ec5aa0', needledrop: '#e8703a', cheatsheethub: '#e4a03e', tagloom: '#fe8b4c',
     animationshub: '#248d7b', names99: '#c99b55', stamptrail: '#e75125', weatherling: '#7bc4f0', tapout: '#ea4d5b' };
   var info = function (k) {
     var b = k && d.querySelector('.rm-grid [data-app="' + k + '"]');

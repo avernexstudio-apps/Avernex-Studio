@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avernex Studio – apps for every dimension</title>
-<meta name="description" content="Avernex Studio makes private, offline-first Android apps and games. Fifteen apps and two games are in the works; none is on Google Play yet.">
+<meta name="description" content="Avernex Studio makes private, offline-first Android apps and games. Sixteen apps and two games are in the works; none is on Google Play yet.">
 <meta name="google-site-verification" content="VbgEEBahTfmHWjMwv59m7oTBbEbunJGCE0w640Ls0fM" />
 <meta property="og:title" content="Avernex Studio – apps for every dimension">
 <meta property="og:description" content="Private, offline-first Android apps and games, labelled honestly while they are made.">
@@ -25,7 +25,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){R.classList.add('mot
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
 <script src="js/site.js?v=202612290015" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js" defer></script>
-<script src="js/sections.js?v=202612290015" defer></script>
+<script src="js/sections.js?v=202612291508" defer></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module" src="js/logo3d.js?v=202612290015"></script>
 </head>
@@ -82,6 +82,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){R.classList.add('mot
     <button type="button" data-app="textkit"><img src="img/apps/textkit.svg?v=202612290015" alt="" width="56" height="56"><span class="sr">TextKit</span></button>
     <button type="button" data-app="stencora"><img src="img/apps/stencora.webp?v=202612290015" alt="" width="56" height="56"><span class="sr">Stencora</span></button>
     <button type="button" data-app="colorslab"><img src="img/apps/colorslab.webp?v=202612290015" alt="" width="56" height="56"><span class="sr">Colors Lab</span></button>
+    <button type="button" data-app="needledrop"><img src="img/apps/needledrop.webp?v=202612291508" alt="" width="56" height="56"><span class="sr">Needledrop</span></button>
     <button type="button" data-app="cheatsheethub"><img src="img/apps/cheatsheethub.webp?v=202612290015" alt="" width="56" height="56"><span class="sr">CheatSheetHub</span></button>
     <button type="button" data-app="tagloom"><img src="img/apps/tagloom.svg?v=202612290015" alt="" width="56" height="56"><span class="sr">Tagloom</span></button>
     <button type="button" data-app="animationshub"><img src="img/apps/animationshub.webp?v=202612290015" alt="" width="56" height="56"><span class="sr">Animations Hub</span></button>
@@ -102,7 +103,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){R.classList.add('mot
   <div class="bento">
     <div class="tile tile--apps">
       <div class="pile" aria-hidden="true"></div>
-      <p class="tile__num" data-count="15">15</p>
+      <p class="tile__num" data-count="16">16</p>
       <p class="tile__label">Android apps in the works</p>
       <p class="tile__hint" aria-hidden="true">Throw them around</p>
     </div>
@@ -212,6 +213,14 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){R.classList.add('mot
           <p>A pocket colour lab: pick colours, build palettes and scales, check contrast, preview and export.</p>
           <ul class="chips"><li>Palettes</li><li>Contrast checks</li><li>Export</li></ul>
           <p class="app__meta"><span class="status">In development</span><code>com.avernexstudio.colorslab</code></p>
+        </article>
+        <article class="app" data-shots="needledrop-koi:Needledrop player in the Koi Pond world|needledrop-newspaper:Needledrop player in the Newspaper world|needledrop-peacock:Needledrop player in the Peacock world">
+          <img class="app__icon" src="img/apps/needledrop.webp?v=202612291508" alt="" width="96" height="96" loading="lazy">
+          <h4><button type="button" class="app__open" data-app="needledrop">Needledrop</button></h4>
+          <p>An offline music player for the songs on your phone, with 75 worlds that change the whole player, from a koi pond to a newspaper.</p>
+          <ul class="chips"><li>75 worlds</li><li>Mixtapes</li><li>Offline</li></ul>
+          <p class="app__meta"><span class="status">In development</span><code>com.avernexstudio.needledrop</code></p>
+          <a class="app__link" href="needledrop/">Visit the site <span class="arr">→</span></a>
         </article>
       </div>
 
@@ -402,11 +411,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){R.classList.add('mot
   </div>
   <ol class="rm-track" aria-label="Where every app is">
     <li class="stop stop--done"><i class="stop__dot"></i><span class="stop__n">01</span><h3>Idea weighed</h3><p>Each app was decided on paper first.</p></li>
-    <li class="stop stop--now"><i class="stop__dot"></i><span class="stop__n">02</span><h3>In development</h3><p>All 17 apps and games are here.</p><span class="stop__here">We are here</span></li>
+    <li class="stop stop--now"><i class="stop__dot"></i><span class="stop__n">02</span><h3>In development</h3><p>All 18 apps and games are here.</p><span class="stop__here">We are here</span></li>
     <li class="stop"><i class="stop__dot"></i><span class="stop__n">03</span><h3>Ready for release</h3><p>None yet.</p></li>
     <li class="stop"><i class="stop__dot"></i><span class="stop__n">04</span><h3>On Google Play</h3><p>None yet.</p></li>
   </ol>
-  <div class="rm-filters reveal" role="group" aria-label="Show apps by world"><button type="button" class="rm-filter" data-w="all" aria-pressed="true">All <i>17</i></button><button type="button" class="rm-filter" data-w="wellness" aria-pressed="false" style="--wc:var(--c-wellness)">Wellness <i>2</i></button><button type="button" class="rm-filter" data-w="productivity" aria-pressed="false" style="--wc:var(--c-productivity)">Productivity <i>2</i></button><button type="button" class="rm-filter" data-w="utilities" aria-pressed="false" style="--wc:var(--c-utilities)">Utilities <i>4</i></button><button type="button" class="rm-filter" data-w="creative" aria-pressed="false" style="--wc:var(--c-creative)">Creative <i>2</i></button><button type="button" class="rm-filter" data-w="dev" aria-pressed="false" style="--wc:var(--c-dev)">Developer tools <i>3</i></button><button type="button" class="rm-filter" data-w="faith" aria-pressed="false" style="--wc:var(--c-faith)">Faith <i>1</i></button><button type="button" class="rm-filter" data-w="kids" aria-pressed="false" style="--wc:var(--c-kids)">Kids <i>1</i></button><button type="button" class="rm-filter" data-w="games" aria-pressed="false" style="--wc:var(--c-kids)">Games <i>2</i></button></div>
+  <div class="rm-filters reveal" role="group" aria-label="Show apps by world"><button type="button" class="rm-filter" data-w="all" aria-pressed="true">All <i>18</i></button><button type="button" class="rm-filter" data-w="wellness" aria-pressed="false" style="--wc:var(--c-wellness)">Wellness <i>2</i></button><button type="button" class="rm-filter" data-w="productivity" aria-pressed="false" style="--wc:var(--c-productivity)">Productivity <i>2</i></button><button type="button" class="rm-filter" data-w="utilities" aria-pressed="false" style="--wc:var(--c-utilities)">Utilities <i>4</i></button><button type="button" class="rm-filter" data-w="creative" aria-pressed="false" style="--wc:var(--c-creative)">Creative <i>3</i></button><button type="button" class="rm-filter" data-w="dev" aria-pressed="false" style="--wc:var(--c-dev)">Developer tools <i>3</i></button><button type="button" class="rm-filter" data-w="faith" aria-pressed="false" style="--wc:var(--c-faith)">Faith <i>1</i></button><button type="button" class="rm-filter" data-w="kids" aria-pressed="false" style="--wc:var(--c-kids)">Kids <i>1</i></button><button type="button" class="rm-filter" data-w="games" aria-pressed="false" style="--wc:var(--c-kids)">Games <i>2</i></button></div>
   <ul class="rm-grid">
       <li data-w="utilities" style="--wc:var(--c-utilities)"><button type="button" class="chip-app" data-app="calcavista"><img src="img/apps/calcavista.webp?v=202612290015" alt="" width="32" height="32"><span class="chip-app__t"><b>Calcavista</b><small>Utilities</small></span></button></li>
       <li data-w="wellness" style="--wc:var(--c-wellness)"><button type="button" class="chip-app" data-app="cyclebloom"><img src="img/apps/cyclebloom.webp?v=202612290015" alt="" width="32" height="32"><span class="chip-app__t"><b>CycleBloom</b><small>Wellness</small></span></button></li>
@@ -418,6 +427,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){R.classList.add('mot
       <li data-w="utilities" style="--wc:var(--c-utilities)"><button type="button" class="chip-app" data-app="textkit"><img src="img/apps/textkit.svg?v=202612290015" alt="" width="32" height="32"><span class="chip-app__t"><b>TextKit</b><small>Utilities</small></span></button></li>
       <li data-w="creative" style="--wc:var(--c-creative)"><button type="button" class="chip-app" data-app="stencora"><img src="img/apps/stencora.webp?v=202612290015" alt="" width="32" height="32"><span class="chip-app__t"><b>Stencora</b><small>Creative</small></span></button></li>
       <li data-w="creative" style="--wc:var(--c-creative)"><button type="button" class="chip-app" data-app="colorslab"><img src="img/apps/colorslab.webp?v=202612290015" alt="" width="32" height="32"><span class="chip-app__t"><b>Colors Lab</b><small>Creative</small></span></button></li>
+      <li data-w="creative" style="--wc:var(--c-creative)"><button type="button" class="chip-app" data-app="needledrop"><img src="img/apps/needledrop.webp?v=202612291508" alt="" width="32" height="32"><span class="chip-app__t"><b>Needledrop</b><small>Creative</small></span></button></li>
       <li data-w="dev" style="--wc:var(--c-dev)"><button type="button" class="chip-app" data-app="cheatsheethub"><img src="img/apps/cheatsheethub.webp?v=202612290015" alt="" width="32" height="32"><span class="chip-app__t"><b>CheatSheetHub</b><small>Developer tools</small></span></button></li>
       <li data-w="dev" style="--wc:var(--c-dev)"><button type="button" class="chip-app" data-app="tagloom"><img src="img/apps/tagloom.svg?v=202612290015" alt="" width="32" height="32"><span class="chip-app__t"><b>Tagloom</b><small>Developer tools</small></span></button></li>
       <li data-w="dev" style="--wc:var(--c-dev)"><button type="button" class="chip-app" data-app="animationshub"><img src="img/apps/animationshub.webp?v=202612290015" alt="" width="32" height="32"><span class="chip-app__t"><b>Animations Hub</b><small>Developer tools</small></span></button></li>
@@ -485,6 +495,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){R.classList.add('mot
     <nav class="foot__cols" aria-label="Footer">
       <div><h2>On this page</h2><ul><li><a href="#made">Stencora</a></li><li><a href="#games">Games</a></li><li><a href="#process">How we build</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h2>Calcavista</h2><ul><li><a href="calcavista/">App page</a></li><li><a href="calcavista/guide/">Guide</a></li><li><a href="calcavista/blog/">Blog</a></li><li><a href="calcavista/privacy/">Privacy</a></li><li><a href="calcavista/terms/">Terms</a></li><li><a href="calcavista/security/">Security</a></li></ul></div>
+      <div><h2>Needledrop</h2><ul><li><a href="needledrop/">App page</a></li><li><a href="needledrop/guide/">Guide</a></li><li><a href="needledrop/blog/">Blog</a></li><li><a href="needledrop/privacy/">Privacy</a></li><li><a href="needledrop/terms/">Terms</a></li><li><a href="needledrop/security/">Security</a></li></ul></div>
       <div><h2>Stencora</h2><ul><li><a href="stencora/">App page</a></li><li><a href="stencora/privacy/">Privacy</a></li><li><a href="stencora/security/">Security</a></li></ul></div>
       <div><h2>Stamp Trail</h2><ul><li><a href="stamptrail/">App page</a></li><li><a href="stamptrail/privacy/">Privacy</a></li><li><a href="stamptrail/terms/">Terms</a></li><li><a href="stamptrail/security/">Security</a></li><li><a href="stamptrail/parents/">For parents</a></li></ul></div>
       <div><h2>Reach us</h2><ul><li><a href="mailto:avernex.studio@gmail.com">Email</a></li><li><a href="https://github.com/avernexstudio-apps/Avernex-Studio/issues">Questions on GitHub</a></li></ul></div>
